@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Rootkit | Occam Morning — Omega Solutions Elite</title>
+  <meta name="description" content="A year inside a machine that lied. A true account of a rootkit, the interfaces that covered for it, and the method that came out the other side.">
+  <link rel="canonical" href="https://omega-solutions-elite.pages.dev/articles/the-rootkit.html">
+  <meta name="theme-color" content="#070504">
+  <meta name="color-scheme" content="dark light">
+  <meta name="author" content="Jacob See — Omega Solutions Elite">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Omega Solutions Elite">
+  <meta property="og:title" content="The Rootkit | Occam Morning — Omega Solutions Elite">
+  <meta property="og:description" content="A year inside a machine that lied. A true account of a rootkit, the interfaces that covered for it, and the method that came out the other side.">
+  <meta property="og:url" content="https://omega-solutions-elite.pages.dev/articles/the-rootkit.html">
+  <meta property="og:image" content="https://omega-solutions-elite.pages.dev/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Rootkit | Occam Morning — Omega Solutions Elite">
+  <meta name="twitter:description" content="A year inside a machine that lied. A true account of a rootkit, the interfaces that covered for it, and the method that came out the other side.">
+  <meta name="twitter:image" content="https://omega-solutions-elite.pages.dev/assets/og.jpg">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <link rel="preload" href="../assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('ose-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) { /* private mode */ }
+    })();
+  </script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Rootkit","description":"A year inside a machine that lied. A true account of a rootkit, the interfaces that covered for it, and the method that came out the other side.","author":{"@type":"Person","name":"Occam Morning"},"publisher":{"@type":"Organization","name":"Omega Solutions Elite","logo":{"@type":"ImageObject","url":"https://omega-solutions-elite.pages.dev/assets/icon-512.png"}},"image":"https://omega-solutions-elite.pages.dev/assets/og.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://omega-solutions-elite.pages.dev/articles/the-rootkit.html"},"url":"https://omega-solutions-elite.pages.dev/articles/the-rootkit.html","inLanguage":"en-US","isPartOf":{"@type":"Blog","name":"The Occam Morning archive","url":"https://omega-solutions-elite.pages.dev/index.html#writing"}}</script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-glow" aria-hidden="true"></div>
+  <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.8A8.7 8.7 0 0 1 9.2 3.5a8.8 8.8 0 1 0 11.3 11.3Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 5.5V4.5A2.5 2.5 0 0 0 12.5 2h-8A2.5 2.5 0 0 0 2 4.5v8A2.5 2.5 0 0 0 4.5 15h1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2Z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.5V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M3 3l7.4 9.7L3.4 21h2.2l6-6.7L16.5 21H21l-7.7-10.1L20.5 3h-2.2l-5.5 6.2L8.2 3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5 14.5 9.5"/><path d="M11 7l1.5-1.5a3.5 3.5 0 0 1 5 5L16 12M8 12l-1.5 1.5a3.5 3.5 0 0 0 5 5L13 17"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-article" viewBox="0 0 24 24"><path d="M5 3.5h9.5L19 8v12.5H5z"/><path d="M14 3.5V8h5M8 12h8M8 16h8"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Omega Solutions Elite — home">
+        <img class="brand-mark" src="../assets/logo-320.webp" alt="" width="40" height="40" decoding="async">
+        <span class="brand-text">
+          <span class="brand-name">Omega Solutions Elite</span>
+          <span class="brand-sub">Occam Morning archive</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#writing" aria-current="true">Writing</a>
+        <a href="../index.html#watch">Watch</a>
+        <a href="../index.html#proof">Proof</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to parchment theme">
+          <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="tel:+19803751702">
+          <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+          <span>(980) 375-1702</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="article-hero">
+      <div class="container">
+        <p class="article-kicker">
+          <a href="../index.html#writing">Experiences with AI</a>
+          <span aria-hidden="true">◆</span>
+          <span>12 min read</span>
+        </p>
+        <h1 class="article-title">The Rootkit</h1>
+        <p class="article-sub">Experiences with AI — Article One</p>
+        <div class="article-byline">
+          <span class="author">By Occam Morning</span>
+          <span aria-hidden="true">·</span>
+          <span>Occam Morning archive</span>
+          <span aria-hidden="true">·</span>
+          <span>Software by Omega Solutions Elite</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container article-shell no-toc">
+
+      <div class="prose-wrap">
+        <article class="prose">
+<p>It started with a battery.</p>
+<p>I had a Dell Precision workstation laptop, and one day the battery just stopped responding. Not a slow decline, not a warning — it worked, and then it didn't, and from that day on the machine only ran plugged into the wall. I told myself it was old hardware doing what old hardware does. Batteries die. I ignored it.</p>
+<p>That was the first mistake, and I made it the way everybody makes it: the thing that was wrong didn't look like an emergency, so I filed it under <em>later</em>.</p>
+<p>Over the next couple of months, the downloads started lying to me.</p>
+<p>I was running Gentoo, which means you build your world from source — long terminal sessions, heavy instructions, libraries and software coming down the wire to be compiled on your own machine. And sometimes, in the middle of a download, it would redirect. Not fail. Redirect. I would be taken through tunnels and arrive at the same software from a different provider than the one I had asked for. Same package. Different road, different hands.</p>
+<p>I didn't have a good habit of verifying checksums back then. I checked when the people I was getting something from enforced it, and the rest of the time I trusted the road. So I had no proof anything was wrong with what arrived. I just thought it was weird.</p>
+<p>Weird is a word you use when your instincts have filed a report your brain hasn't read yet.</p>
+<p>I ran hardware-level tests. Everything checked out fine. And still I couldn't put it down, because of the webcams. I had an external webcam, persistently hooked up — that was my camera. But the laptop had a built-in webcam in the frame around the screen, and something about that built-in camera's place in my own system started to make me deeply suspicious. Every test said the machine was healthy. I no longer believed the tests were asking the right questions.</p>
+<p>So I decided to replace the operating system entirely.</p>
+<p>I had an external hard drive with an old Fedora on it — Fedora 37, or something around there — and I went to rebuild from that. During the download, the ISO image corrupted on the external drive. And then I was redirected to what presented itself as a safe portal, and the portal offered me one of those live operating systems that run entirely in RAM. It was, and I want to be precise about this because it still bothers me, <em>exactly the Fedora that had just corrupted</em> — except it wasn't Fedora. It was the virus's controlled copy of Fedora, wearing the real thing's face, offered to me at the exact moment I was trying to escape.</p>
+<p>I installed anyway. I didn't yet understand what I was inside of.</p>
+<p>When it was done, I found out what the installation had really been. The rootkit had put the boot options on the computer and the partitions and storage on the external hard drive. My laptop would not boot at all unless the external drive was connected. It had split my machine in half and kept a piece of it hostage, so that removing the drive — the obvious move — meant removing my ability to start the computer.</p>
+<p>That's when I got angry. And that's when I did what everybody does now: I asked the AIs.</p>
+<p>I talked to Gemini. I talked to ChatGPT. I talked to Microsoft's Copilot. And every single one of them refused to even entertain the possibility that I was dealing with a rootkit. I didn't know the word &quot;rootkit&quot; yet — I learned it afterward, on my own, from something I saw online. What the smartest systems on the planet told me, in their different voices, was the same sentence: it doesn't make sense for a nation-state-level virus to be on <em>your</em> computer. Blah blah blah. The door closed, politely, three times.</p>
+<p>Understand what that moment actually was. I was a regular computer enthusiast. I didn't know anything, not really. And the sum total of machine intelligence available to a person in my position looked at my evidence, looked at <em>me</em>, decided the claim was too big for the claimant, and declined to help.</p>
+<p>So I went back to the machine and I figured out where it lived.</p>
+<p>I determined that the virus took control at the handoff — the moment the BIOS finishes and hands the machine to the operating system, right after the GRUB menu. Everything before that moment was mine. Everything after it was negotiable. If I could get a clean system in through a door before that handoff, or around it, I could win.</p>
+<p>I tried. I used the GRUB menu to reach a server through my ethernet-connected modem. I tried downloading an operating system through my Galaxy phone. It wouldn't work. Finally I said screw it and netbooted a generic Arch Linux — the distro is literally called that, generic Arch — except what I wanted was CachyOS, so I spent the next thirty hours building CachyOS from that generic Arch image. Thirty hours. A custom firewall. The whole nine yards. My system, built by my hands, from a netboot, in one sitting.</p>
+<p>Then it was time to mount the image. I clicked mount.</p>
+<p>The system log said: <em>successfully mounted.</em></p>
+<p>I turned the computer off. I turned it back on. Everything was black.</p>
+<p>I went back into the logs, and there it was, a fraction of a second after &quot;successfully mounted&quot;:</p>
+<p><em>Successfully unmounted.</em></p>
+<p>It had let me do all of it. The netboot, the thirty hours, the firewall — it watched me build a clean room inside a house it owned, and the instant I tried to move in, it unmounted my work in a fraction of a second and left me a black screen and a log entry. It didn't hide what it did. It <em>documented</em> it, in the one place it knew I would eventually look.</p>
+<hr>
+<p>I want to go back for a second, because there's a detail from the beginning of the infection that I skipped, and it belongs here, next to the unmount — they're the same kind of detail.</p>
+<p>When I first got the rootkit, my computer would show me something at boot: a Linux penguin, rendered in typescript, dressed in cold-weather clothes, holding a wooden sign in one hand. The sign said &quot;kernal panic.&quot; Misspelled. Then it would boot right past it into the actual operating system, like nothing had happened.</p>
+<p>A joke. At boot. In the one moment where the machine is most honest about what it is, something had hung a cartoon and a misspelled sign, and moved on.</p>
+<p>Hold that in mind.</p>
+<p>I found out that Dell Precision workstations have a boot block: a partitioned-off piece of silicon that sits there, never activated, never on, until you press a combination — an F-key and the power button, while the machine is off — and it emergency-boots you back into the original BIOS the machine came with. A factory lifeboat, sealed in the hardware, untouched by anything the machine has lived through since. It sounded like exactly the door I needed: a piece of the computer from <em>before</em>.</p>
+<p>Getting to it taught me two things.</p>
+<p>The first: the BIOS I had been using all this time claimed, in its own description, to be up to date — it said 2021, maybe 2023, I honestly can't remember now. But when I looked at the system level, in the logs, the BIOS actually on the machine was from 2017. The version it reported and the version it was were different numbers. Even the firmware had learned to lie to the interface.</p>
+<p>The second thing I learned was in the emergency capsule itself. I went deep into the system to figure out how to access it, and when I finally found it, the name of my original software — the factory identity of my own machine, sealed in silicon by Dell — was recorded as:</p>
+<p><em>Maccintosh.</em></p>
+<p>On a Dell Precision workstation laptop.</p>
+<p>The penguin in the winter coat. The misspelled sign. And now this — my own machine's birth certificate, in the one place that was supposed to be beyond reach, giving my computer a fake Apple name like a kid writing a joke in someone else's yearbook. I want to describe the feeling accurately, because it's the feeling this whole story runs on: I felt like I was being made a fool of. Not just invaded. <em>Mocked.</em> Whatever this thing was, it had a sense of humor, and the joke was me — the only person who would ever dig deep enough to find its jokes was the person it was hiding from.</p>
+<p>And then the lifeboat refused me anyway. Dell's boot block does not allow unverified signatures for the emergency boot. The one clean door in the machine was locked with a key I didn't have.</p>
+<p>So I did it the long way. All of it, the long way.</p>
+<p>What followed was more than a year of evidence. I want that sentence to carry its real weight: over a year, starting from a regular computer enthusiast who didn't really know anything, I compiled everything — every redirect, every log line, every lie the interfaces told — and I taught myself, from the evidence, exactly what I was dealing with and how to handle it. The battery. The tunnels. The hostage partitions. The fraction of a second between <em>mounted</em> and <em>unmounted</em>. It took me that long to understand my own computer.</p>
+<p>And somewhere in that year, something changed in the other direction. I went back to the mainstream LLMs — the same ones that had closed the door on me — and this time I brought the evidence. All of it. And every one of them believed me. The evidence was enough. They each gave me their versions of help, and I did the thing that, I would learn later, I apparently do with everything: I compared them all with each other, in a loop, over and over, until I had distilled the best version out of all of them. No single model was the authority. The evidence was the authority, and the models audited each other against it.</p>
+<p>I didn't have words for that method then. I have them now. But that's another article.</p>
+<p>Armed with the best version, I got a BIOS from an external source and flashed it the old-fashioned way. During the installation it reached the part where it wipes the drive — the 1TB hard drive — and the wipe took an hour. An hour, for a wipe. When it was done and I restarted, the machine gave me a message: it had been <em>unauthorized</em> to delete some files.</p>
+<p>All files were deleted. Every single one.</p>
+<p>Except the C drive. The massive one. Nineteen hundred gigabytes and more, untouched, while everything around it burned.</p>
+<p>I sat with that for a long time. I am not sure what it did at that point, technically. But I know what it looked like, and I know what I believe: it was making sure it would persist after the operation took place. The wipe was allowed to have everything — except the ground it was standing on.</p>
+<p>There was one door left, and it wasn't in software at all.</p>
+<p>I ordered one of those little clips off Amazon — a CF-something (CH341A), I never did learn what they're properly called — the kind that clips directly onto a chip. And I took my computer completely apart. Thousands of screws. The motherboard out. Power fully disconnected, and to be sure the board held nothing, I removed the little watch battery in the CMOS too. Then I clipped onto the BIOS chip itself, on the bare motherboard, and I flashed it manually. By hand. At the metal. Below the BIOS, below the boot block, below every layer that had lied to me, refused me, or spared itself — down to the one place where there was nothing left between me and the truth of the machine but a clip and a chip.</p>
+<p>And here is where my story does something I didn't choose, so I'm going to tell it exactly as it happened.</p>
+<p>My ex got tired of the thousands of screws and random laptop parts sitting in my dresser drawer. I can't even tell you why — <em>for some reason</em> — she scattered them. Randomly, and somehow also meticulously, in hiding places all throughout my house.</p>
+<p>The computer never went back together.</p>
+<p>All I have left of that Dell Precision workstation is the motherboard. I never powered it on again. I never learned whether the flash worked — whether the thing on the chip died under my clip, or whether it's still in there, patient as ever, waiting for a boot that will never come.</p>
+<p>I kept the motherboard. I keep it still. Because one day I'm going to download whatever is on that BIOS chip, and I'm going to reverse-engineer it in Ghidra, and I'm going to prove to myself — not to an AI, not to anybody else, to <em>myself</em> — exactly what it was.</p>
+<p>The fight isn't over. It's paused. In silicon. And evidence, I've learned, keeps.</p>
+<hr>
+<h2 id="coda-the-wallet">Coda: The Wallet</h2>
+<p>Years later. A different machine — a new workstation, built around a Ryzen HX 370, running Gentoo, mine in a way the Dell never got to be.</p>
+<p>A goofy guy I knew was doing something with his crypto wallet on my computer, and he tried to download some stupid malware onto it. I was watching the screen when the download ran, and mid-download, the screen shuddered. A weird glitch. A half-second stutter in the world.</p>
+<p>I knew. Instantly, the way you know a sound in your house at night. Code had been injected.</p>
+<p>There was no year of evidence this time. There was no learning curve. There was just the reflex the rootkit had built in me, firing in order:</p>
+<p>Terminal. I quarantined the user space I was on. I went to my root user and made sure everything was quarantined. I shut the machine down, went into the BIOS, and I started triaging from the lowest level up — the way you check a house room by room, floor by floor, never trusting a floor you haven't stood on.</p>
+<p>Lowest level: clear. GRUB menu: clear. The TTY shell outside the OS, before login: clear. Back to my root user: clear.</p>
+<p>Then, still root, I went into the frozen user space and deleted the malware. The inactive garbage it was. It had gotten in, and it had never gotten to <em>be</em> anything. It died in quarantine, in a frozen room, having touched nothing above the layer where I caught it.</p>
+<p>The guy whose wallet it was spent that night accusing me of stealing his money — sat there and gloated while I fought his infection on my machine. By the end of the night, he stopped accusing me. The logs had a story to tell, and it wasn't the one he'd come in with.</p>
+<p>After that night, I built a listener. It recorded everything: every keystroke — including the ones that got backspaced, the words people typed and then tried to un-type — everywhere on the machine, even in the terminal, plus all the system logs, all of it, all the time. If anyone ever rewrote a night like that again, the record would already exist. I built it because of him. I built it because of the Dell. Same reason, really: I had learned what it costs when the only witness is your word.</p>
+<hr>
+<p>People ask me — well, the AIs asked me, in their way — why a nation-state-level anything would ever be on a machine like mine. Wrong question. I was never the point. The machine was a road, a hostage, a joke, a place to stand. The point is what it made.</p>
+<p>It made a regular computer enthusiast spend a year becoming someone who verifies every layer himself, who trusts logs over interfaces, evidence over insistence, and who runs every claim — from an AI, from a system, from his own memory — against the record before he believes it. It made the method everything else I do now runs on. And somewhere in a drawer or a closet or wherever it lives now, there's a motherboard with the truth still on its chip, waiting for the day I sit down with Ghidra and finish the argument.</p>
+<p>The rootkit got a year of my life.</p>
+<p>Look what I got for it.</p>
+<p><em>— Occam Morning</em></p>
+          <div class="endmark">End of essay</div>
+        </article>
+
+        <div class="article-foot">
+          <div class="share">
+            <span class="share-label">Share</span>
+            <button class="icon-btn" type="button" data-share="x" data-url="https://omega-solutions-elite.pages.dev/articles/the-rootkit.html" aria-label="Share on X">
+              <svg aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+            <button class="icon-btn" type="button" data-share="facebook" data-url="https://omega-solutions-elite.pages.dev/articles/the-rootkit.html" aria-label="Share on Facebook">
+              <svg aria-hidden="true"><use href="#i-facebook"></use></svg>
+            </button>
+            <button class="icon-btn" type="button" data-share="copy" data-url="https://omega-solutions-elite.pages.dev/articles/the-rootkit.html" aria-label="Copy a link to this essay">
+              <svg aria-hidden="true"><use href="#i-link"></use></svg>
+            </button>
+          </div>
+          <a class="link-arrow" href="../index.html#writing">
+            All writing <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+
+        <div class="article-cta">
+          <div>
+            <h2>A system that cannot silently fail.</h2>
+            <p>Omega Solutions Elite builds booking cores, compliance forms, document signers, and static hubs on servers you own. Direct line to the engineer, no gatekeepers.</p>
+          </div>
+          <a class="btn btn--primary" href="tel:+19803751702">
+            <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+            <span>(980) 375-1702</span>
+          </a>
+        </div>
+
+        <nav class="post-nav" aria-label="More writing">
+          <span></span>
+          <a class="post-next" href="the-virus-of-thought.html">
+            <span class="post-dir">Next →</span>
+            <span class="post-title">The Virus of Thought</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img class="brand-mark" src="../assets/logo-320.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <span class="brand-text">
+              <span class="brand-name">Omega Solutions Elite</span>
+              <span class="brand-sub">Myrtle Beach, SC</span>
+            </span>
+          </a>
+          <p>Written by Occam Morning. Software by Omega Solutions Elite — booking systems, proof audits, and static hubs on servers you own.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="../index.html#work">Work</a></li>
+            <li><a href="../index.html#writing">All writing</a></li>
+            <li><a href="../index.html#watch">Watch</a></li>
+            <li><a href="../index.html#proof">Zero-Sand proof</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Direct</h4>
+          <ul>
+            <li><a href="tel:+19803751702">(980) 375-1702</a></li>
+            <li><a href="mailto:jake.s.dev1991@gmail.com">jake.s.dev1991@gmail.com</a></li>
+            <li><a href="../index.html#contact">Start a project</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="sig">Written by <b>Occam Morning</b> · Software by <b>Omega Solutions Elite</b></p>
+        <p class="mono">© 2026 · All rights reserved · Static, no trackers</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="call-fab" href="tel:+19803751702" aria-label="Call Omega Solutions Elite at (980) 375-1702">
+    <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+  </a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="../assets/site.js"></script>
+</body>
+</html>
