@@ -2412,6 +2412,7 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
   .seal { width: 92px; height: 92px; left: -3%; bottom: -7%; }
   .seal-core { font-size: 1.55rem; }
   .article-title { font-size: clamp(2.2rem, 8.4vw, 3.4rem); }
+  .player { width: min(100%, 30rem); margin-inline: auto; }
 }
 
 @media (max-width: 400px) {
@@ -2424,7 +2425,7 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
 
 @media (max-width: 560px) {
   .hero-foot { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
-  .mini { width: min(280px, calc(100vw - 1.4rem)); }
+  .mini { width: min(250px, calc(100vw - 1.4rem)); }
   .article-hero { padding-top: 2.4rem; }
   .stats { grid-template-columns: 1fr 1fr; }
   .eyebrow { letter-spacing: 0.09em; line-height: 1.55; }
@@ -2432,6 +2433,13 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
   .contact-card-head img { width: 44px; height: 44px; }
   .chip--1 { left: -0.35rem; }
   .chip--2 { right: -0.35rem; }
+  .player { width: min(88%, 19rem); margin-inline: auto; border-radius: var(--radius-m); }
+  .play-badge { width: 52px; }
+  .player-label { padding: 0.8rem; gap: 0.6rem; }
+  .player-label .player-title { font-size: var(--step--1); }
+  .player-label .player-runtime { font-size: 0.62rem; letter-spacing: 0.06em; }
+  .video-thumb { width: 76px; }
+  .video-row { gap: 0.6rem; padding: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
