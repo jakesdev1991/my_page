@@ -1480,11 +1480,11 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
 }
 .demo-cols {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(2.75rem, 1fr));
   gap: 6px;
   padding: 0.8rem;
 }
-.demo-col { display: grid; gap: 6px; align-content: start; }
+.demo-col { display: grid; gap: 6px; align-content: start; grid-template-rows: auto repeat(4, 1.5rem); }
 .demo-day {
   margin-bottom: 2px;
   color: var(--faint);
@@ -1496,10 +1496,11 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
 }
 .slot {
   display: block;
-  height: 22px;
-  border: 1px solid var(--line);
+  height: 100%;
+  min-height: 1.5rem;
+  border: 1px solid var(--line-2);
   border-radius: 5px;
-  background: color-mix(in oklab, var(--ink) 3%, transparent);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
 }
 .slot.is-booked {
   border-color: transparent;

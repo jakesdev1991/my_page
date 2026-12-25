@@ -360,6 +360,9 @@ const byId = (id) => VIDEOS.find((v) => v.id === id) || null;
 
   let current = VIDEOS[0];
   let miniVideo = null;
+  let miniDismissed = false;
+  let miniSuspended = false;
+  try { miniDismissed = sessionStorage.getItem('ose-mini-dismissed') === '1'; } catch (err) { /* noop */ }
 
   const setFacade = (video) => {
     current = video;
@@ -391,6 +394,7 @@ const byId = (id) => VIDEOS.find((v) => v.id === id) || null;
     stage.querySelectorAll('iframe').forEach((f) => f.remove());
     stage.appendChild(frame);
     facade.hidden = true;
+    maybeShowMini();
   };
 
   const showFacade = (video) => {
@@ -399,9 +403,21 @@ const byId = (id) => VIDEOS.find((v) => v.id === id) || null;
     setFacade(video);
   };
 
-  /* mini player */
+  /* mini player — only appears after the visitor interacts with a video,
+     and it steps aside while the proof calendar or contact card is on screen
+     so it never covers the demo it is meant to support. */
+  const blockingNow = new Set();
+
+  const hideMini = () => {
+    if (!mini || mini.hidden) return;
+    mini.dataset.visible = 'false';
+    window.setTimeout(() => {
+      if (mini.dataset.visible !== 'true') mini.hidden = true;
+    }, 380);
+  };
+
   const setMini = (video) => {
-    if (!mini || !video) return;
+    if (!mini || !video || miniDismissed) return;
     miniVideo = video;
     const thumbs = thumbFor(video.id);
     const thumb = mini.querySelector('.mini-thumb');
@@ -411,8 +427,20 @@ const byId = (id) => VIDEOS.find((v) => v.id === id) || null;
       thumb.dataset.videoId = video.id;
     }
     if (caption) caption.textContent = video.caption;
+    if (blockingNow.size) {
+      mini.dataset.visible = 'false';
+      mini.hidden = true;
+      miniSuspended = true;
+      return;
+    }
+    miniSuspended = false;
     mini.hidden = false;
     requestAnimationFrame(() => { mini.dataset.visible = 'true'; });
+  };
+
+  const maybeShowMini = () => {
+    if (!mini || miniDismissed || miniVideo) return;
+    setMini(pickVideo(current.id));
   };
 
   const nextMini = () => {
@@ -453,10 +481,9 @@ const byId = (id) => VIDEOS.find((v) => v.id === id) || null;
     });
   }
 
-  /* initial state: latest video on the facade, a weighted pick in the mini.
-     The mini player slides in after first paint so it never competes with the hero. */
+  /* initial state: latest video parked on the facade. The mini player stays
+     hidden until the visitor actually plays or shuffles a video. */
   showFacade(VIDEOS[0]);
-  window.setTimeout(() => setMini(pickVideo(VIDEOS[0].id)), 900);
 
   facade.addEventListener('click', () => playInline(current));
 
@@ -466,6 +493,7 @@ const byId = (id) => VIDEOS.find((v) => v.id === id) || null;
       const next = pickVideo(current.id);
       if (!next) return;
       showFacade(next);
+      maybeShowMini();
       if (mini && miniVideo && miniVideo.id === next.id) nextMini();
     });
   }
@@ -490,14 +518,35 @@ const byId = (id) => VIDEOS.find((v) => v.id === id) || null;
       e.stopPropagation();
       mini.dataset.visible = 'false';
       window.setTimeout(() => { mini.hidden = true; }, 380);
+      miniDismissed = true;
+      miniSuspended = false;
       try { sessionStorage.setItem('ose-mini-dismissed', '1'); } catch (err) { /* noop */ }
     });
 
-    let dismissed = false;
-    try { dismissed = sessionStorage.getItem('ose-mini-dismissed') === '1'; } catch (err) { /* noop */ }
-    if (dismissed) {
+    if (miniDismissed) {
       mini.dataset.visible = 'false';
       mini.hidden = true;
+    }
+
+    /* step aside while the proof calendar / contact card is on screen */
+    const noGoZones = document.querySelectorAll('.proof-demo, .contact-panel');
+    if ('IntersectionObserver' in window && noGoZones.length) {
+      const zoneObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.intersectionRatio >= 0.2) blockingNow.add(entry.target);
+          else blockingNow.delete(entry.target);
+        });
+        if (blockingNow.size) {
+          if (miniVideo && !mini.hidden) {
+            miniSuspended = true;
+            hideMini();
+          }
+        } else if (miniSuspended && miniVideo && !miniDismissed) {
+          miniSuspended = false;
+          setMini(miniVideo);
+        }
+      }, { threshold: [0, 0.2, 0.5] });
+      noGoZones.forEach((zone) => zoneObserver.observe(zone));
     }
   }
 })();
