@@ -252,6 +252,7 @@ ${body}
   </main>
 
   <footer class="site-footer">
+    <div class="meander meander--footer" aria-hidden="true"></div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">

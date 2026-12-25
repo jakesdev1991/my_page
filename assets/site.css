@@ -309,6 +309,9 @@ hr { border: 0; }
 }
 .section-head > .stack { max-width: 46rem; }
 
+/* grid children must be allowed to shrink below their content size */
+.writing-grid > *, .watch-grid > *, .proof-layout > *, .build-layout > *, .contact-layout > * { min-width: 0; }
+
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -373,7 +376,7 @@ hr { border: 0; }
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  flex-shrink: 0;
+  flex-shrink: 1;
   min-width: 0;
 }
 .brand-mark {
@@ -394,6 +397,8 @@ hr { border: 0; }
   letter-spacing: 0.02em;
   color: var(--ink);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .brand-sub {
   font-family: var(--font-mono);
@@ -435,7 +440,7 @@ hr { border: 0; }
 .nav a:hover { color: var(--ink); }
 .nav a:hover::after, .nav a[aria-current="true"]::after { transform: scaleX(1); }
 
-.header-actions { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+.header-actions { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-shrink: 0; }
 
 .icon-btn {
   display: inline-grid;
@@ -555,6 +560,46 @@ hr { border: 0; }
 .link-arrow:hover { color: var(--gold); }
 .link-arrow:hover svg { transform: translate(3px, -3px); }
 
+/* brand ornament — Greek-key meander and diamond rule, from the card artwork */
+.meander {
+  height: 15px;
+  opacity: 0.55;
+  background: linear-gradient(90deg, var(--bronze), var(--ember-2), var(--bronze));
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='40'%20height='20'%20viewBox='0%200%2040%2020'%3E%3Cpath%20d='M0,16H40V4H10V12H26V8'%20fill='none'%20stroke='%23000'%20stroke-width='2'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='40'%20height='20'%20viewBox='0%200%2040%2020'%3E%3Cpath%20d='M0,16H40V4H10V12H26V8'%20fill='none'%20stroke='%23000'%20stroke-width='2'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+}
+.meander--footer { opacity: 0.45; }
+.contact-panel .meander { margin-inline: -0.35rem; opacity: 0.65; }
+.diamond-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 230px;
+  margin-top: 1.3rem;
+}
+.diamond-rule::before,
+.diamond-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+}
+.diamond-rule::before { background: linear-gradient(90deg, transparent, var(--bronze)); }
+.diamond-rule::after { background: linear-gradient(90deg, var(--bronze), transparent); }
+.diamond-rule i {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  background: var(--ember);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--ember) 70%, transparent);
+}
+
 /* --------------------------------------------------------------------------
    7. Hero
    -------------------------------------------------------------------------- */
@@ -609,6 +654,7 @@ hr { border: 0; }
 .eyebrow-dot {
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--ember);
   box-shadow: 0 0 0 4px color-mix(in oklab, var(--ember) 18%, transparent);
@@ -688,6 +734,14 @@ hr { border: 0; }
   background: #000;
 }
 .plate img { width: 100%; height: 100%; object-fit: cover; }
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid color-mix(in oklab, var(--gold) 36%, transparent);
+  border-radius: calc(var(--radius-xl) - 10px);
+  pointer-events: none;
+}
 .plate-sheen {
   position: absolute;
   inset: 0;
@@ -1646,9 +1700,50 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
   color: var(--gold);
   transition: color 0.3s, transform 0.3s var(--ease);
 }
-.contact-phone svg { width: 0.7em; height: 0.7em; color: var(--ember); }
+.contact-phone svg {
+  width: 1.05em;
+  height: 1.05em;
+  padding: 0.24em;
+  flex-shrink: 0;
+  color: var(--ember);
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--ember) 12%, transparent);
+}
 .contact-phone:hover { color: var(--ink); transform: translateX(3px); }
 .contact-note { margin-top: 0.6rem; color: var(--faint); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.1em; text-transform: uppercase; }
+
+.contact-card-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+}
+.contact-card-head img {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--line-2);
+  flex-shrink: 0;
+}
+.contact-card-head > div { min-width: 0; }
+.contact-card-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.contact-card-role { margin-top: 0.15rem; color: var(--gold); font-size: var(--step--1); font-weight: 700; }
+.contact-card-sub {
+  margin-top: 0.2rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 
 .contact-panel {
   display: grid;
@@ -1674,7 +1769,7 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 11px;
+  border-radius: 50%;
   border: 1px solid var(--line);
   background: color-mix(in oklab, var(--ember) 10%, transparent);
   color: var(--ember-2);
@@ -2310,6 +2405,7 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
   :root { --header-h: 66px; }
   .call-fab { display: grid; }
   .brand-sub { display: none; }
+  .brand-name { font-size: 0.92rem; }
   .header-actions .btn { display: none; }
   .chip--1 { left: -2%; top: 4%; }
   .chip--2 { right: -2%; bottom: 8%; }
@@ -2320,6 +2416,10 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
 
 @media (max-width: 400px) {
   .call-fab { display: none; }
+  .header-inner { gap: 0.6rem; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-name { font-size: 0.84rem; letter-spacing: 0; }
+  .icon-btn { width: 36px; height: 36px; }
 }
 
 @media (max-width: 560px) {
@@ -2327,6 +2427,11 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
   .mini { width: min(280px, calc(100vw - 1.4rem)); }
   .article-hero { padding-top: 2.4rem; }
   .stats { grid-template-columns: 1fr 1fr; }
+  .eyebrow { letter-spacing: 0.09em; line-height: 1.55; }
+  .contact-phone { font-size: clamp(1.3rem, 6.4vw, 1.65rem); }
+  .contact-card-head img { width: 44px; height: 44px; }
+  .chip--1 { left: -0.35rem; }
+  .chip--2 { right: -0.35rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2383,6 +2488,7 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
    -------------------------------------------------------------------------- */
 @media print {
   .site-header, .mini, .scroll-progress, .read-progress, .grain, .page-glow,
+  .meander, .diamond-rule,
   .article-cta, .post-nav, .share, .site-footer .footer-grid, .skip-link { display: none !important; }
   body { background: #fff; color: #111; }
   .prose, .prose strong, .prose em { color: #111; }
