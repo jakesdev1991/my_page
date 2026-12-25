@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Route not found — Omega Solutions Elite</title>
+  <meta name="description" content="That page is not on this hub. Head back to Omega Solutions Elite.">
+  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070504">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('ose-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) { /* private mode */ }
+    })();
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  </svg>
+
+  <main class="notfound">
+    <div class="notfound-inner">
+      <p class="omega" aria-hidden="true">Ω</p>
+      <p class="kicker kicker--plain" style="justify-content:center">Error 404</p>
+      <h1>This route wasn’t on the map.</h1>
+      <p>The page you asked for does not exist — or it moved when the hub was rebuilt. The work, the writing, and the direct line are all one click back.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="index.html">
+          <span>Back to the hub</span>
+          <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <a class="btn btn--ghost" href="tel:+19803751702">
+          <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+          <span>(980) 375-1702</span>
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

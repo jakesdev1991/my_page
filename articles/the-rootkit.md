@@ -1,8 +1,9 @@
-# The Rootkit
-
-**by Occam Morning**
-*Experiences with AI — Article One*
-
+---
+title: The Rootkit
+subtitle: Experiences with AI — Article One
+kicker: Experiences with AI
+description: A year inside a machine that lied. A true account of a rootkit, the interfaces that covered for it, and the method that came out the other side.
+author: Occam Morning
 ---
 
 It started with a battery.
@@ -125,10 +126,7 @@ There was no year of evidence this time. There was no learning curve. There was 
 
 Terminal. I quarantined the user space I was on. I went to my root user and made sure everything was quarantined. I shut the machine down, went into the BIOS, and I started triaging from the lowest level up — the way you check a house room by room, floor by floor, never trusting a floor you haven't stood on.
 
-Lowest level: clear.
-GRUB menu: clear.
-The TTY shell outside the OS, before login: clear.
-Back to my root user: clear.
+Lowest level: clear. GRUB menu: clear. The TTY shell outside the OS, before login: clear. Back to my root user: clear.
 
 Then, still root, I went into the frozen user space and deleted the malware. The inactive garbage it was. It had gotten in, and it had never gotten to *be* anything. It died in quarantine, in a frozen room, having touched nothing above the layer where I caught it.
 

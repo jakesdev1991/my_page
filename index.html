@@ -1,847 +1,962 @@
-<!DOCTYPE html><html lang="en" class="dark"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Omega Solutions Elite — Static Hub &amp; Technical Router</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'ember': '#E84525',
-        'bronze': '#D5A16C',
-        'obsidian': '#0C0908',
-        'light-primary': '#96230E',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#B83B24',
-        'light-on-primary-container': '#FFDFD8',
-        'light-secondary': '#7F5628',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFC78F',
-        'light-on-secondary-container': '#795124',
-        'light-tertiary': '#00547A',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#006D9D',
-        'light-on-tertiary-container': '#CFE9FF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FFF8F6',
-        'light-on-background': '#201A19',
-        'light-surface': '#FFF8F6',
-        'light-surface-dim': '#E3D8D5',
-        'light-surface-bright': '#FFF8F6',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#FDF1EF',
-        'light-surface-container': '#F7EBE9',
-        'light-surface-container-high': '#F1E6E3',
-        'light-surface-container-highest': '#ECE0DE',
-        'light-on-surface': '#201A19',
-        'light-surface-variant': '#FEDBD4',
-        'light-on-surface-variant': '#59413C',
-        'light-outline': '#8C716B',
-        'light-outline-variant': '#E0BFB8',
-        'light-inverse-surface': '#352F2E',
-        'light-inverse-on-surface': '#FAEEEC',
-        'light-inverse-primary': '#FFB4A5',
-        'dark-primary': '#FFB4A5',
-        'dark-on-primary': '#650B00',
-        'dark-primary-container': '#B83B24',
-        'dark-on-primary-container': '#FFDFD8',
-        'dark-secondary': '#F3BC85',
-        'dark-on-secondary': '#492900',
-        'dark-secondary-container': '#643F12',
-        'dark-on-secondary-container': '#DFAB75',
-        'dark-tertiary': '#8ACEFF',
-        'dark-on-tertiary': '#00344E',
-        'dark-tertiary-container': '#006D9D',
-        'dark-on-tertiary-container': '#CFE9FF',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#171211',
-        'dark-on-background': '#ECE0DE',
-        'dark-surface': '#171211',
-        'dark-surface-dim': '#171211',
-        'dark-surface-bright': '#3E3836',
-        'dark-surface-container-lowest': '#120D0C',
-        'dark-surface-container-low': '#201A19',
-        'dark-surface-container': '#241E1D',
-        'dark-surface-container-high': '#2F2927',
-        'dark-surface-container-highest': '#3A3332',
-        'dark-on-surface': '#ECE0DE',
-        'dark-surface-variant': '#59413C',
-        'dark-on-surface-variant': '#E0BFB8',
-        'dark-outline': '#A88A84',
-        'dark-outline-variant': '#59413C',
-        'dark-inverse-surface': '#ECE0DE',
-        'dark-inverse-on-surface': '#352F2E',
-        'dark-inverse-primary': '#AC331D',
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omega Solutions Elite — Custom Software &amp; Booking Systems · Myrtle Beach, SC</title>
+  <meta name="description" content="Custom software, zero-double-booking scheduling, and static hubs built by Jacob See in Myrtle Beach, SC. Proof-audited builds on servers you own — plus essays by Occam Morning and the Omni-Bridge video series.">
+  <link rel="canonical" href="https://omega-solutions-elite.pages.dev/">
+  <meta name="theme-color" content="#070504">
+  <meta name="color-scheme" content="dark light">
+  <meta name="author" content="Jacob See — Omega Solutions Elite">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Omega Solutions Elite">
+  <meta property="og:title" content="Omega Solutions Elite — Software that proves itself">
+  <meta property="og:description" content="Booking systems that cannot double-book. Proof-audited custom software on servers you own. Myrtle Beach, SC.">
+  <meta property="og:url" content="https://omega-solutions-elite.pages.dev/">
+  <meta property="og:image" content="https://omega-solutions-elite.pages.dev/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Omega Solutions Elite emblem: a cracked stone omega in ember light.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Omega Solutions Elite — Software that proves itself">
+  <meta name="twitter:description" content="Booking systems that cannot double-book. Proof-audited custom software on servers you own. Myrtle Beach, SC.">
+  <meta name="twitter:image" content="https://omega-solutions-elite.pages.dev/assets/og.jpg">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('ose-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) { /* private mode */ }
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://omega-solutions-elite.pages.dev/#business",
+        "name": "Omega Solutions Elite",
+        "description": "Custom software, booking systems, proof audits, and static web hubs built on client-owned servers.",
+        "url": "https://omega-solutions-elite.pages.dev/",
+        "telephone": "+1-980-375-1702",
+        "email": "jake.s.dev1991@gmail.com",
+        "founder": { "@type": "Person", "name": "Jacob See" },
+        "image": "https://omega-solutions-elite.pages.dev/assets/og.jpg",
+        "logo": "https://omega-solutions-elite.pages.dev/assets/icon-512.png",
+        "areaServed": [
+          { "@type": "City", "name": "Myrtle Beach" },
+          { "@type": "State", "name": "South Carolina" },
+          { "@type": "Country", "name": "United States" }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Myrtle Beach",
+          "addressRegion": "SC",
+          "addressCountry": "US"
+        },
+        "sameAs": [
+          "https://www.youtube.com/@OmegaSolutionsEliteSC",
+          "https://www.facebook.com/61598081336350"
+        ],
+        "knowsAbout": [
+          "Custom software development",
+          "Booking and scheduling systems",
+          "Formal verification",
+          "Static web architecture"
+        ]
       },
-      borderRadius: {
-        'none': '0px',
-        'sm': '2px',
-        'DEFAULT': '4px',
-        'md': '6px',
-        'lg': '8px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '56px',
-        'page-margin': '32px',
-      },
-      fontFamily: {
-        'display': ['"Cinzel"', 'sans-serif'],
-        'headline': ['"Cinzel"', 'sans-serif'],
-        'title': ['"Commissioner"', 'sans-serif'],
-        'body': ['"Commissioner"', 'sans-serif'],
-        'label': ['"Commissioner"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '0.04em', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.03em', fontWeight: '700' }],
-        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0.03em', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0.02em', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.01em', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.04em', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '240ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    .meander-frame {
-      background-image:
-        linear-gradient(90deg, rgba(184, 59, 36, 0.35) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(184, 59, 36, 0.35) 1px, transparent 1px);
-      background-size: 16px 16px;
-    }
-  </style>
+      {
+        "@type": "WebSite",
+        "@id": "https://omega-solutions-elite.pages.dev/#website",
+        "url": "https://omega-solutions-elite.pages.dev/",
+        "name": "Omega Solutions Elite",
+        "publisher": { "@id": "https://omega-solutions-elite.pages.dev/#business" },
+        "inLanguage": "en-US"
+      }
+    ]
+  }
+  </script>
 </head>
-<body class="bg-obsidian text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
-  <div class="min-h-[1024px] flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-30 bg-obsidian border-b border-dark-outline-variant">
-      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
-        <a href="#top" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-secondary">
-          <img src="assets/logo.webp" alt="Omega Solutions Elite emblem" class="w-9 h-9 rounded object-cover border border-dark-outline-variant">
-          <div class="flex flex-col">
-            <span class="font-headline text-title-md text-dark-secondary leading-none" data-design-text-token="title-md">Omega Solutions Elite</span>
-            <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">omegasolutionselite.com</span>
-          </div>
+  <!-- icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10.5c0 5.5-8 11.5-8 11.5s-8-6-8-11.5a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10.3" r="2.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 5.5V4.5A2.5 2.5 0 0 0 12.5 2h-8A2.5 2.5 0 0 0 2 4.5v8A2.5 2.5 0 0 0 4.5 15h1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.8A8.7 8.7 0 0 1 9.2 3.5a8.8 8.8 0 1 0 11.3 11.3Z"/></symbol>
+    <symbol id="i-article" viewBox="0 0 24 24"><path d="M5 3.5h9.5L19 8v12.5H5z"/><path d="M14 3.5V8h5M8 12h8M8 16h8"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="14" rx="3"/><path d="m10 9.5 5 2.8-5 2.8z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 5-3.4 8.3-8 9.5-4.6-1.2-8-4.5-8-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m7 9.5 3 2.7-3 2.7M12.5 15h4.5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h5M11 17h5"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 18a9 9 0 1 1 17 0"/><path d="m12 18 4-6"/><circle cx="12" cy="18" r="1.4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6.5h3.5L18 17.5h3"/><path d="M3 17.5h3.5l3.2-3.6M14 9.4l1.8-1.9H21"/><path d="m18.5 4.5 2.5 2-2.5 2M18.5 15.5l2.5 2-2.5 2"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2Z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.5V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Omega Solutions Elite — back to top">
+        <img class="brand-mark" src="assets/logo-320.webp" alt="" width="40" height="40" decoding="async">
+        <span class="brand-text">
+          <span class="brand-name">Omega Solutions Elite</span>
+          <span class="brand-sub">Myrtle Beach, SC</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#writing">Writing</a>
+        <a href="#watch">Watch</a>
+        <a href="#proof">Proof</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to parchment theme">
+          <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="tel:+19803751702">
+          <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+          <span>(980) 375-1702</span>
         </a>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
 
-        <nav aria-label="Primary Hub Routes" class="hidden md:flex items-center gap-6">
-          <a href="#articles" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Articles</a>
-          <a href="#youtube" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary transition-colors duration-state-change" data-design-text-token="label-lg">YouTube</a>
-          <a href="#zero-sand" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Zero-Sand Proof</a>
-          <a href="#custom-software" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Custom Software</a>
-          <a href="#contact" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
-        </nav>
-
-        <a href="tel:+19803751702" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded bg-dark-primary-container text-dark-on-primary-container border border-ember px-4 py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-ember focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary shrink-0">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
-          <span class="tabular-nums" data-design-text-token="label-lg">(980) 375-1702</span>
+    <div class="mobile-nav" id="mobile-nav" data-open="false" aria-hidden="true" inert>
+      <a href="#work">Work</a>
+      <a href="#writing">Writing</a>
+      <a href="#watch">Watch</a>
+      <a href="#proof">Proof</a>
+      <a href="#build">Custom software</a>
+      <a href="#workshop">Workshop</a>
+      <a href="#contact">Contact</a>
+      <div class="mobile-actions">
+        <a class="btn btn--primary" href="tel:+19803751702">
+          <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+          <span>Call (980) 375-1702</span>
+        </a>
+        <a class="btn btn--ghost" href="mailto:jake.s.dev1991@gmail.com">
+          <svg aria-hidden="true"><use href="#i-mail"></use></svg>
+          <span>Email Jacob</span>
         </a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main id="top" class="flex-1">
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"><canvas id="embers"></canvas></div>
 
-      <!-- Section 1: Business Card Identity Hero ("Router with a Face") -->
-      <section class="py-12 border-b border-dark-outline-variant bg-obsidian">
-        <div class="max-w-6xl mx-auto px-6">
-          <div class="rounded-lg p-1 meander-frame border border-dark-outline-variant">
-            <div class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Custom software · Myrtle Beach, SC</p>
+          <h1 class="hero-title">Software that <em>proves</em> itself.</h1>
+          <p class="lede">
+            Booking systems that cannot double-book. Static hubs that load before doubt does.
+            Proof-audited builds on servers you own — written by Jacob See, one engineer, one direct line.
+          </p>
+          <span class="diamond-rule" aria-hidden="true"><i></i></span>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#contact">
+              Start a project
+              <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--ghost" href="#proof">
+              See the proof
+              <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </div>
+          <ul class="hero-meta">
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> No double-bookings</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> You own the server</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> One line to the engineer</li>
+          </ul>
+        </div>
 
-              <!-- Left Panel: Forged Omega Emblem -->
-              <div class="lg:col-span-5 flex flex-col items-center text-center gap-4">
-                <div class="w-56 h-56 rounded-lg overflow-hidden border border-dark-outline-variant bg-obsidian flex items-center justify-center">
-                  <img src="assets/logo.webp" alt="Omega Solutions Elite — Custom Software Myrtle Beach" class="w-full h-full object-cover">
-                </div>
-                <div class="flex items-center gap-2">
-                  <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Static host ready" class="inline-block w-2 h-2 rounded-full bg-ember"></span>
-                  <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">
-                    GitHub Pages / Cloudflare Pages Ready
+        <div class="hero-visual reveal" style="--i:1">
+          <div class="plate-glow" aria-hidden="true"></div>
+          <div class="plate">
+            <img src="assets/logo-640.webp" alt="The Omega Solutions Elite emblem — a cracked stone omega lit from within by ember-red circuitry." width="640" height="640" fetchpriority="high" decoding="async">
+            <span class="plate-sheen" aria-hidden="true"></span>
+          </div>
+          <span class="chip chip--1"><svg aria-hidden="true"><use href="#i-shield"></use></svg> Proof-audited</span>
+          <span class="chip chip--2"><svg aria-hidden="true"><use href="#i-server"></use></svg> Your server, your keys</span>
+          <span class="seal" aria-hidden="true">
+            <svg class="ring" viewBox="0 0 200 200">
+              <defs>
+                <path id="seal-path" d="M100,100 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"></path>
+              </defs>
+              <text class="seal-ring-text"><textPath href="#seal-path" startOffset="0">ZERO DOUBLE-BOOKINGS · ONE ENGINEER · </textPath></text>
+            </svg>
+            <span class="seal-core">Ω</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="container hero-foot">
+        <span class="scroll-cue"><span class="line" aria-hidden="true"></span> Scroll to see the work</span>
+        <span>Static · No trackers · Built in South Carolina</span>
+      </div>
+    </section>
+
+    <div class="meander" aria-hidden="true"></div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-group">
+          <span class="ticker-item">Booking systems</span>
+          <span class="ticker-item">Proof audits</span>
+          <span class="ticker-item">Custom software</span>
+          <span class="ticker-item">Static hubs</span>
+          <span class="ticker-item">Client-owned servers</span>
+          <span class="ticker-item">Measured, not marketed</span>
+        </span>
+        <span class="ticker-group">
+          <span class="ticker-item">Booking systems</span>
+          <span class="ticker-item">Proof audits</span>
+          <span class="ticker-item">Custom software</span>
+          <span class="ticker-item">Static hubs</span>
+          <span class="ticker-item">Client-owned servers</span>
+          <span class="ticker-item">Measured, not marketed</span>
+        </span>
+      </div>
+    </div>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div class="stack">
+            <p class="kicker">Start here</p>
+            <h2 class="section-title">Five ways in.</h2>
+            <p class="section-sub">Written proof, working software, and a phone number that reaches the person who writes the code.</p>
+          </div>
+          <span class="badge"><span class="eyebrow-dot" aria-hidden="true" style="width:6px;height:6px"></span> Direct line · no gatekeepers</span>
+        </div>
+
+        <div class="bento">
+          <a class="card route-card span-6 reveal spotlight" href="#writing" style="--i:0">
+            <div class="route-top">
+              <div>
+                <span class="route-index">01 / Writing</span>
+                <h3 class="route-title">Essays by Occam Morning</h3>
+              </div>
+              <span class="route-icon"><svg aria-hidden="true"><use href="#i-article"></use></svg></span>
+            </div>
+            <div>
+              <p class="route-copy"><strong>The Rootkit</strong>, <strong>The Virus of Thought</strong>, and the C.A.R.E. Protocol — long-form proof that the method is the product.</p>
+              <div class="route-foot" style="margin-top:1.2rem">
+                <span>Three essays</span>
+                <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </div>
+            </div>
+          </a>
+
+          <a class="card route-card span-6 reveal spotlight" href="#watch" style="--i:1">
+            <div class="route-top">
+              <div>
+                <span class="route-index">02 / Watch</span>
+                <h3 class="route-title">The Omni-Bridge series</h3>
+              </div>
+              <span class="route-icon"><svg aria-hidden="true"><use href="#i-video"></use></svg></span>
+            </div>
+            <div>
+              <p class="route-copy">Architecture, audits, and measured throughput. Video that earns trust before the invoice.</p>
+              <div class="route-foot" style="margin-top:1.2rem">
+                <span>YouTube · Facebook</span>
+                <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </div>
+            </div>
+          </a>
+
+          <a class="card route-card span-4 reveal spotlight" href="#proof" style="--i:2">
+            <div class="route-top">
+              <div>
+                <span class="route-index">03 / Proof</span>
+                <h3 class="route-title">Zero-Sand booking</h3>
+              </div>
+              <span class="route-icon"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span>
+            </div>
+            <div>
+              <p class="route-copy">Scheduling with one rule and a machine-checked invariant. It cannot double-book.</p>
+              <div class="route-foot" style="margin-top:1.2rem">
+                <span>Proof of concept</span>
+                <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </div>
+            </div>
+          </a>
+
+          <a class="card route-card span-4 reveal spotlight" href="#build" style="--i:3">
+            <div class="route-top">
+              <div>
+                <span class="route-index">04 / Build</span>
+                <h3 class="route-title">Custom software</h3>
+              </div>
+              <span class="route-icon"><svg aria-hidden="true"><use href="#i-terminal"></use></svg></span>
+            </div>
+            <div>
+              <p class="route-copy">Booking cores, compliance forms, signers, static hubs. Built on your metal, handed over with the keys.</p>
+              <div class="route-foot" style="margin-top:1.2rem">
+                <span>Myrtle Beach, SC</span>
+                <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </div>
+            </div>
+          </a>
+
+          <a class="card route-card span-4 reveal spotlight" href="#contact" style="--i:4">
+            <div class="route-top">
+              <div>
+                <span class="route-index">05 / Talk</span>
+                <h3 class="route-title">Direct line</h3>
+              </div>
+              <span class="route-icon"><svg aria-hidden="true"><use href="#i-phone"></use></svg></span>
+            </div>
+            <div>
+              <p class="route-copy">Talk to Jacob See — the engineer who writes the code. No gatekeepers, no discovery call with a script.</p>
+              <div class="route-foot" style="margin-top:1.2rem">
+                <span>(980) 375-1702</span>
+                <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="writing">
+      <div class="container">
+        <div class="section-head">
+          <div class="stack">
+            <p class="kicker">Occam Morning · The archive</p>
+            <h2 class="section-title">The writing is the proof.</h2>
+            <p class="section-sub">Three essays on machines that lie, minds that loop, and the infrastructure built to interrupt both. No paywall, no pop-up, no tracking pixels.</p>
+          </div>
+          <span class="badge">No paywall · no trackers</span>
+        </div>
+
+        <div class="writing-grid">
+          <a class="article-card article-card--lead reveal" href="articles/the-rootkit.html" style="--i:0">
+            <div class="article-kicker">
+              <span>Experiences with AI</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span>Article One</span>
+            </div>
+            <h3>The Rootkit</h3>
+            <p>A Dell Precision, a battery that stopped answering, and a year inside a machine that lied. The redirects, the hostage partitions, the fraction of a second between <em>mounted</em> and <em>unmounted</em> — and the method that came out the other side.</p>
+            <div class="article-meta">
+              <span>Occam Morning</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span>12 min read</span>
+            </div>
+            <div class="article-foot">
+              <span class="link-arrow">Read the essay <svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+              <span class="badge badge--hot">Lead</span>
+            </div>
+          </a>
+
+          <div class="article-stack">
+            <a class="article-card reveal" href="articles/the-virus-of-thought.html" style="--i:1">
+              <div class="article-kicker"><span>C.A.R.E. Protocol</span></div>
+              <h3>The Virus of Thought</h3>
+              <p>Trauma is the illness of misunderstanding. Validation is the cure. The full architecture — and an honest inventory of what does not exist yet.</p>
+              <div class="article-meta">
+                <span>26 min read</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span>10 invariants</span>
+              </div>
+              <div class="article-foot">
+                <span class="link-arrow">Read <svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+              </div>
+            </a>
+
+            <a class="article-card reveal" href="articles/the-care-protocol.html" style="--i:2">
+              <div class="article-kicker"><span>C.A.R.E. Protocol</span></div>
+              <h3>The C.A.R.E. Protocol</h3>
+              <p>The field brief: what C.A.R.E. is, the invariants that keep it honest, and the economy stated plainly. Start here if the long essay is too long.</p>
+              <div class="article-meta">
+                <span>4 min read</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span>Field brief</span>
+              </div>
+              <div class="article-foot">
+                <span class="link-arrow">Read <svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="watch">
+      <div class="container">
+        <div class="section-head">
+          <div class="stack">
+            <p class="kicker">YouTube · The Omni-Bridge</p>
+            <h2 class="section-title">Technical work, shown under load.</h2>
+            <p class="section-sub">Every episode doubles as a permanent sales asset: architecture, audit failures, and measured throughput. Nothing autoplays. Nothing is inflated.</p>
+          </div>
+          <div class="callout">
+            <svg aria-hidden="true"><use href="#i-gauge"></use></svg>
+            <div>
+              <div class="callout-num">1,000 subscribers · 4,000 watch hours</div>
+              <div class="callout-sub">The honest floor where ad pay begins. The hub converts sooner.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="watch-grid">
+          <div class="reveal">
+            <div class="player" id="player">
+              <button class="player-facade" id="player-facade" type="button" aria-label="Play the latest broadcast">
+                <span class="play-badge" aria-hidden="true"><svg><use href="#i-play"></use></svg></span>
+                <span class="player-label">
+                  <span>
+                    <span class="player-kicker" data-player-kicker>Walkthrough</span>
+                    <span class="player-title" data-player-title>Lucifer Mobile — Full Walkthrough</span>
                   </span>
-                </div>
-              </div>
+                  <span class="player-runtime" data-player-runtime>YouTube · click to play</span>
+                </span>
+              </button>
+            </div>
 
-              <!-- Vertical Ember Divider (Desktop) -->
-              <div class="hidden lg:flex lg:col-span-1 justify-center self-stretch py-2" aria-hidden="true">
-                <div class="flex flex-col items-center h-full justify-between">
-                  <div class="w-px flex-1 bg-dark-primary-container"></div>
-                  <div class="w-2.5 h-2.5 rotate-45 border border-ember bg-dark-primary-container my-2"></div>
-                  <div class="w-px flex-1 bg-dark-primary-container"></div>
-                </div>
-              </div>
+            <div class="hero-actions" style="margin-top:1rem">
+              <button class="btn btn--quiet" id="shuffle-video" type="button">
+                <svg aria-hidden="true"><use href="#i-shuffle"></use></svg>
+                <span>Shuffle</span>
+              </button>
+              <a class="btn btn--quiet" href="https://www.youtube.com/@OmegaSolutionsEliteSC" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#i-youtube"></use></svg>
+                <span>Open the channel</span>
+                <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
 
-              <!-- Right Panel: Card Identity & Direct Contact -->
-              <div class="lg:col-span-6 flex flex-col gap-6">
-                <div class="flex flex-col gap-2">
-                  <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-secondary text-balance" data-design-text-token="display-lg">
-                    Jacob See
-                  </h1>
-                  <p class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
-                    Omega Solutions Elite
-                  </p>
-                  <p class="font-body text-body-lg text-dark-on-surface-variant" data-design-text-token="body-lg">
-                    Custom Software • Myrtle Beach, SC
-                  </p>
-                </div>
+            <div class="channel-row">
+              <a class="channel channel--yt" href="https://www.youtube.com/@OmegaSolutionsEliteSC" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#i-youtube"></use></svg>
+                YouTube channel
+              </a>
+              <a class="channel channel--fb" href="https://www.facebook.com/61598081336350" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#i-facebook"></use></svg>
+                Facebook page
+              </a>
+              <a class="channel" href="https://www.facebook.com/reel/1597044495594124" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#i-video"></use></svg>
+                Lucifer Mobile reel
+              </a>
+              <a class="channel" href="https://www.facebook.com/reel/1003924712494384" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#i-video"></use></svg>
+                Morning Star reel
+              </a>
+            </div>
+          </div>
 
-                <!-- Horizontal Diamond Ornament Rule -->
-                <div class="flex items-center gap-3" aria-hidden="true">
-                  <div class="h-px flex-1 bg-dark-outline-variant"></div>
-                  <div class="w-2 h-2 rotate-45 bg-ember"></div>
-                  <div class="h-px flex-1 bg-dark-outline-variant"></div>
-                </div>
-
-                <!-- Direct Contact Details from Business Card -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <a href="tel:+19803751702" class="flex items-center gap-3 rounded bg-dark-surface-container border border-dark-outline-variant px-4 py-3 hover:border-dark-secondary transition-colors duration-state-change">
-                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-secondary shrink-0">
-                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
-                    </span>
-                    <div class="flex flex-col">
-                      <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Direct Line</span>
-                      <span class="font-body text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">(980) 375-1702</span>
-                    </div>
-                  </a>
-
-                  <a href="mailto:jake.s.dev1991@gmail.com" class="flex items-center gap-3 rounded bg-dark-surface-container border border-dark-outline-variant px-4 py-3 hover:border-dark-secondary transition-colors duration-state-change">
-                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-secondary shrink-0">
-                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
-                    </span>
-                    <div class="flex flex-col min-w-0">
-                      <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Email</span>
-                      <span class="font-body text-body-md text-dark-on-surface break-all" data-design-text-token="body-md">jake.s.dev1991@gmail.com</span>
-                      <span class="font-body text-body-md text-dark-on-surface break-all">jake.s.dev1991@outlook.com</span>
-                    </div>
-                  </a>
-                </div>
-
-                <!-- Hub Purpose Statement -->
-                <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
-                  A zero-overhead static hub built to route visitors straight to technical writing, YouTube series, and verified booking software. Point <span class="font-mono text-mono-md text-dark-secondary">omegasolutionselite.com</span> here when ready—nothing rebuilds.
+          <div class="watch-side reveal" style="--i:1">
+            <div class="panel">
+              <p class="panel-title"><span>Latest broadcasts</span><span>02</span></p>
+              <div id="video-rows"></div>
+              <noscript>
+                <p style="color:var(--muted);font-size:var(--step--1)">
+                  JavaScript is off, so the viewer is parked.
+                  <a href="https://www.youtube.com/@OmegaSolutionsEliteSC" style="color:var(--gold)">Watch on YouTube</a>.
                 </p>
-              </div>
+              </noscript>
+            </div>
 
+            <div class="panel">
+              <p class="panel-title"><span>The Omni-Bridge arc</span><span>Series</span></p>
+              <ol class="series-list">
+                <li><span class="ep">EP. 01</span> One APU, three brains — architecture across shared silicon.</li>
+                <li><span class="ep">EP. 02</span> The audit defects — silent failures, caught before production.</li>
+                <li><span class="ep">EP. 03</span> The 4.4 tokens-per-second reckoning — measured, not benchmarked.</li>
+              </ol>
+              <p style="margin-top:0.8rem;color:var(--faint);font-size:var(--step--2);font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase">Working titles · released as they are proven</p>
+            </div>
+
+            <div class="panel">
+              <p class="panel-title"><span>Field notes</span><span>2</span></p>
+              <details class="qa">
+                <summary>How a booking system stops double-booking <span class="qa-plus" aria-hidden="true"></span></summary>
+                <div class="qa-body">
+                  <p>One rule owns the calendar: a reservation is only valid if it does not overlap an existing one. The check and the write happen inside the same atomic step, so two requests arriving in the same millisecond queue behind each other instead of both winning.</p>
+                  <p>Then the invariant is proven, not assumed — the boundary cases are checked exhaustively, and the audit refuses to go green on a claim it cannot stand behind.</p>
+                </div>
+              </details>
+              <details class="qa">
+                <summary>How proof auditing catches what tests miss <span class="qa-plus" aria-hidden="true"></span></summary>
+                <div class="qa-body">
+                  <p>Tests sample the cases you thought of. A proof audit enumerates the state space you did not: empty calendars, identical timestamps, cancelled-then-rebooked slots, timezone edges.</p>
+                  <p>When the checker refuses a claim, that refusal is the product. It is the difference between "it worked when I tried it" and "it cannot silently fail this way".</p>
+                </div>
+              </details>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Section 2: The 5-Destination Router -->
-      <section class="py-14 border-b border-dark-outline-variant bg-dark-surface">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col gap-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div class="flex flex-col gap-2">
-              <h2 class="font-headline text-headline-lg text-dark-secondary" data-design-text-token="headline-lg">
-                Static Hub Router
-              </h2>
-              <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose" data-design-text-token="body-md">
-                Five direct destinations ordered by what earns trust and revenue first.
-              </p>
-            </div>
-            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center justify-center rounded-sm bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant px-3 py-1 font-mono text-label-sm self-start md:self-auto">
-              <span data-design-text-token="label-sm">5 Active Routes</span>
-            </span>
+    <section class="section section--alt" id="proof">
+      <div class="container">
+        <div class="section-head">
+          <div class="stack">
+            <p class="kicker">Zero-Sand Proof</p>
+            <h2 class="section-title">A calendar with one rule.</h2>
+            <p class="section-sub">Double-booking is not a design problem. It is a state problem. Zero-Sand gives every reservation one atomic path through the same invariant — then proves the invariant holds.</p>
           </div>
-
-          <!-- Asymmetric 12-Column Grid: 2 Primary Media/Publishing Routes + 3 Engineering/Contact Routes -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-
-            <!-- Route 1: Articles by Occam Morning -->
-            <a href="#articles" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="md:col-span-6 h-full group rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col justify-between gap-5 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:border-dark-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-              <div class="flex flex-col gap-3">
-                <header class="flex items-center justify-between gap-3">
-                  <div class="flex flex-col gap-1">
-                    <span class="font-mono text-label-sm text-dark-primary" data-design-text-token="label-sm">Route 1 • Static Pages</span>
-                    <h3 class="font-headline text-headline-md text-dark-secondary group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="headline-md">
-                      Articles by Occam Morning
-                    </h3>
-                  </div>
-                  <span class="material-symbols-outlined text-headline-md text-dark-secondary shrink-0" aria-hidden="true">article</span>
-                </header>
-                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Native static pages starting with <span class="text-dark-on-surface font-semibold">The Rootkit</span>. Fast load, full branding, zero Drive throttling, and ready for Facebook Page hook-and-link distribution.
-                </p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-dark-outline-variant">
-                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">/articles/the-rootkit</span>
-                <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary group-hover:text-dark-primary" data-design-text-token="label-lg">
-                  Open Articles <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </span>
-              </div>
-            </a>
-
-            <!-- Route 2: Videos on YouTube -->
-            <a href="#youtube" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="md:col-span-6 h-full group rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col justify-between gap-5 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:border-dark-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-              <div class="flex flex-col gap-3">
-                <header class="flex items-center justify-between gap-3">
-                  <div class="flex flex-col gap-1">
-                    <span class="font-mono text-label-sm text-dark-primary" data-design-text-token="label-sm">Route 2 • Video Series</span>
-                    <h3 class="font-headline text-headline-md text-dark-secondary group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="headline-md">
-                      Videos on YouTube
-                    </h3>
-                  </div>
-                  <span class="material-symbols-outlined text-headline-md text-dark-secondary shrink-0" aria-hidden="true">smart_display</span>
-                </header>
-                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  <span class="text-dark-on-surface font-semibold">The Omni-Bridge</span> series and practical engineering how-tos. Built as permanent sales assets linked directly from this hub.
-                </p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-dark-outline-variant">
-                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">4.4 tok/s • Proof Audits</span>
-                <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary group-hover:text-dark-primary" data-design-text-token="label-lg">
-                  Explore Series <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </span>
-              </div>
-            </a>
-
-            <!-- Route 3: Booking Systems with Zero-Sand Proof -->
-            <a href="#zero-sand" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="md:col-span-4 h-full group rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col justify-between gap-4 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:border-dark-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-              <div class="flex flex-col gap-2">
-                <header class="flex items-center justify-between gap-2">
-                  <h3 class="font-headline text-title-lg text-dark-secondary group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="title-lg">
-                    Booking Systems
-                  </h3>
-                  <span class="material-symbols-outlined text-title-lg text-dark-secondary shrink-0" aria-hidden="true">verified_user</span>
-                </header>
-                <p class="font-mono text-label-sm text-dark-primary" data-design-text-token="label-sm">Zero-Sand Proof</p>
-                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Deterministic scheduling architecture that eliminates double-booking race conditions.
-                </p>
-              </div>
-              <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary group-hover:text-dark-primary" data-design-text-token="label-lg">
-                View Proof <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-              </span>
-            </a>
-
-            <!-- Route 4: Custom Software -->
-            <a href="#custom-software" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="md:col-span-4 h-full group rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col justify-between gap-4 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:border-dark-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-              <div class="flex flex-col gap-2">
-                <header class="flex items-center justify-between gap-2">
-                  <h3 class="font-headline text-title-lg text-dark-secondary group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="title-lg">
-                    Custom Software
-                  </h3>
-                  <span class="material-symbols-outlined text-title-lg text-dark-secondary shrink-0" aria-hidden="true">terminal</span>
-                </header>
-                <p class="font-mono text-label-sm text-dark-primary" data-design-text-token="label-sm">Myrtle Beach, SC</p>
-                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Bespoke systems, proof-audited backends, and lean web infrastructure built to last.
-                </p>
-              </div>
-              <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary group-hover:text-dark-primary" data-design-text-token="label-lg">
-                See Scope <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-              </span>
-            </a>
-
-            <!-- Route 5: Contact -->
-            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="md:col-span-4 h-full group rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col justify-between gap-4 transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:border-dark-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-              <div class="flex flex-col gap-2">
-                <header class="flex items-center justify-between gap-2">
-                  <h3 class="font-headline text-title-lg text-dark-secondary group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="title-lg">
-                    Contact
-                  </h3>
-                  <span class="material-symbols-outlined text-title-lg text-dark-secondary shrink-0" aria-hidden="true">contact_phone</span>
-                </header>
-                <p class="font-mono text-label-sm text-dark-primary tabular-nums" data-design-text-token="label-sm">(980) 375-1702</p>
-                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Direct phone and email access to Jacob See at Omega Solutions Elite.
-                </p>
-              </div>
-              <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-secondary group-hover:text-dark-primary" data-design-text-token="label-lg">
-                Reach Out <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-              </span>
-            </a>
-
-          </div>
+          <a class="btn btn--ghost" href="https://zero-sand.com" target="_blank" rel="noopener noreferrer">
+            <span>See the proof of concept</span>
+            <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
         </div>
-      </section>
 
-      <!-- Section 3: Articles by Occam Morning (The Rootkit) -->
-      <section id="articles" class="py-14 border-b border-dark-outline-variant bg-dark-surface-container-lowest">
-        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 flex flex-col gap-4">
-            <span class="font-mono text-label-sm text-dark-primary uppercase" data-design-text-token="label-sm">
-              Occam Morning • Static Publishing
-            </span>
-            <h2 class="font-headline text-headline-lg text-dark-secondary text-balance" data-design-text-token="headline-lg">
-              Articles Built as First-Class Pages
-            </h2>
-            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Every article lives on the same static site—never a Drive link that looks like homework or gets throttled by Google. Facebook posts carry the hook and link straight out to fast, branded pages.
+        <div class="proof-layout">
+          <div class="reveal">
+            <div class="feature-list">
+              <div class="feature">
+                <span class="feature-icon"><svg aria-hidden="true"><use href="#i-cpu"></use></svg></span>
+                <div>
+                  <h3>One rule owns the calendar</h3>
+                  <p>Every booking path passes through the same conflict check. No side doors, no "just this once" overrides that skip the invariant.</p>
+                </div>
+              </div>
+              <div class="feature">
+                <span class="feature-icon"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span>
+                <div>
+                  <h3>Proven, not assumed</h3>
+                  <p>Boundary cases are machine-checked. Ten theorems have gone green; the eleventh waits until the checker agrees. Refusal is a feature.</p>
+                </div>
+              </div>
+              <div class="feature">
+                <span class="feature-icon"><svg aria-hidden="true"><use href="#i-server"></use></svg></span>
+                <div>
+                  <h3>Your server, your keys</h3>
+                  <p>The system runs on hardware you own. Compliance forms, document signing, and schedule logic stay under your control, not a vendor's.</p>
+                </div>
+              </div>
+            </div>
+            <p style="margin-top:1.2rem;color:var(--muted);font-size:var(--step--1);line-height:1.65;max-width:52ch">
+              The proof covers the scheduling core, not a promise that software never fails. The claim is narrow and
+              testable: under the stated invariants, two confirmed reservations cannot occupy the same slot.
             </p>
           </div>
 
-          <div class="lg:col-span-7">
-            <!-- COMPONENT: card-action -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col gap-5">
-              <header class="flex flex-wrap items-start justify-between gap-4">
-                <div class="flex flex-col gap-1">
-                  <span class="font-mono text-label-sm text-dark-primary" data-design-text-token="label-sm">Lead Article • Static HTML</span>
-                  <h3 class="font-headline text-headline-md text-dark-secondary" data-design-text-token="headline-md">
-                    The Rootkit
-                  </h3>
+          <div class="reveal" style="--i:1">
+            <figure class="demo-figure">
+              <div class="proof-demo" aria-hidden="true">
+                <div class="demo-bar">
+                  <span>zero-sand / schedule model</span>
+                  <span class="demo-state">invariant holds</span>
                 </div>
-                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center rounded-sm bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant px-2.5 py-1 font-mono text-label-sm">
-                  <span data-design-text-token="label-sm">Facebook Hook Ready</span>
-                </span>
-              </header>
-
-              <p class="font-body text-body-lg text-dark-on-surface text-pretty" data-design-text-token="body-lg">
-                First publication in the Occam Morning archive. Hosted as a lightweight static document with instant load time, full Omega Solutions Elite visual identity, and direct conversion attribution.
-              </p>
-
-              <!-- Canonical Article Footer Preview -->
-              <div class="rounded bg-dark-surface-container-low border border-dark-outline-variant px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">
-                  Standard Article Footer:
-                </span>
-                <span class="font-body text-body-md text-dark-secondary tabular-nums" data-design-text-token="body-md">
-                  Written by Occam Morning • Software by Omega Solutions Elite • (980) 375-1702
-                </span>
-              </div>
-
-              <footer class="pt-2 flex flex-wrap items-center justify-between gap-4">
-                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">
-                  /articles/the-rootkit.html
-                </span>
-                <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded bg-dark-primary-container text-dark-on-primary-container border border-ember px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-ember focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-                  <span data-design-text-token="label-lg">Read The Rootkit</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </a>
-              </footer>
-            </article>
-
-            <article class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col gap-3 mt-4">
-              <span class="font-mono text-label-sm text-dark-primary">Occam Morning • C.A.R.E. Protocol</span>
-              <h3 class="font-headline text-headline-md text-dark-secondary">The Virus of Thought</h3>
-              <p class="font-body text-body-md text-dark-on-surface-variant">Trauma is the illness of misunderstanding. Validation is the cure. The C.A.R.E. Protocol, its morals first and its invariants second.</p>
-              <button onclick="openArticle('the-virus-of-thought');document.getElementById('big').scrollIntoView({behavior:'smooth'})" class="self-start rounded bg-dark-primary-container text-dark-on-primary-container border border-ember px-5 py-2.5 font-label text-label-lg">Read the article</button>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 4: YouTube Technical Series ("The Omni-Bridge" & How-Tos) -->
-      <section id="youtube" class="py-14 border-b border-dark-outline-variant bg-dark-surface">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col gap-8">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div class="flex flex-col gap-2">
-              <span class="font-mono text-label-sm text-dark-primary uppercase" data-design-text-token="label-sm">
-                YouTube • Permanent Sales Assets
-              </span>
-              <h2 class="font-headline text-headline-lg text-dark-secondary" data-design-text-token="headline-lg">
-                The Omni-Bridge Series &amp; How-Tos
-              </h2>
-              <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose" data-design-text-token="body-md">
-                Technical material earns in video rather than a PDF nobody opens. Every episode doubles as a permanent sales asset linked directly from this hub.
-              </p>
-            </div>
-
-            <!-- Honest Numbers Callout -->
-            <div class="rounded-lg bg-dark-surface-container border border-dark-outline-variant px-5 py-4 flex items-center gap-4 shrink-0">
-              <span class="material-symbols-outlined text-headline-md text-dark-primary" aria-hidden="true">analytics</span>
-              <div class="flex flex-col">
-                <span class="font-mono text-label-sm text-dark-secondary tabular-nums" data-design-text-token="label-sm">
-                  1,000 Subscribers • 4,000 Watch Hours
-                </span>
-                <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
-                  Honest ad-pay floor; hub links convert sooner.
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <!-- Omni-Bridge Series Breakdown (7 cols) -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col justify-between gap-5">
-              <div class="flex flex-col gap-4">
-                <header class="flex items-center justify-between gap-3">
-                  <h3 class="font-headline text-headline-md text-dark-secondary" data-design-text-token="headline-md">
-                    The Omni-Bridge Video Series
-                  </h3>
-                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center rounded-sm bg-dark-primary-container text-dark-on-primary-container px-2.5 py-0.5 font-mono text-label-sm tabular-nums">
-                    <span data-design-text-token="label-sm">3 Episodes</span>
-                  </span>
-                </header>
-
-                <ul class="flex flex-col gap-3">
-                  <li class="rounded bg-dark-surface-container-low border border-dark-outline-variant p-4 flex items-center justify-between gap-4">
-                    <div class="flex flex-col gap-0.5">
-                      <span class="font-body text-title-md text-dark-on-surface" data-design-text-token="title-md">One APU, Three Brains</span>
-                      <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Architecture breakdown across shared silicon.</span>
-                    </div>
-                    <span class="font-mono text-label-sm text-dark-secondary shrink-0" data-design-text-token="label-sm">Ep. 1</span>
-                  </li>
-                  <li class="rounded bg-dark-surface-container-low border border-dark-outline-variant p-4 flex items-center justify-between gap-4">
-                    <div class="flex flex-col gap-0.5">
-                      <span class="font-body text-title-md text-dark-on-surface" data-design-text-token="title-md">The Audit Defects</span>
-                      <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Uncovering silent failures before production.</span>
-                    </div>
-                    <span class="font-mono text-label-sm text-dark-secondary shrink-0" data-design-text-token="label-sm">Ep. 2</span>
-                  </li>
-                  <li class="rounded bg-dark-surface-container-low border border-dark-outline-variant p-4 flex items-center justify-between gap-4">
-                    <div class="flex flex-col gap-0.5">
-                      <span class="font-body text-title-md text-dark-on-surface" data-design-text-token="title-md">The 4.4 Tokens-Per-Second Reckoning</span>
-                      <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Measured throughput without inflated benchmarks.</span>
-                    </div>
-                    <span class="font-mono text-label-sm text-dark-primary tabular-nums shrink-0" data-design-text-token="label-sm">4.4 tok/s</span>
-                  </li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- Practical How-Tos (5 cols) -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-5 h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col justify-between gap-5">
-              <div class="flex flex-col gap-4">
-                <header class="flex flex-col gap-1">
-                  <span class="font-mono text-label-sm text-dark-primary" data-design-text-token="label-sm">Engineering How-Tos</span>
-                  <h3 class="font-headline text-headline-md text-dark-secondary" data-design-text-token="headline-md">
-                    Applied Proof Demos
-                  </h3>
-                </header>
-
-                <div class="flex flex-col gap-3">
-                  <div class="rounded bg-dark-surface-container-low border border-dark-outline-variant p-4 flex flex-col gap-1">
-                    <span class="font-body text-title-md text-dark-on-surface" data-design-text-token="title-md">
-                      How a Booking System Stops Double-Booking
-                    </span>
-                    <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
-                      Atomic reservation locks and state invariants in practice.
-                    </span>
+                <div class="demo-cols">
+                  <div class="demo-col demo-times">
+                    <span class="demo-day">&nbsp;</span>
+                    <span class="demo-time">09:00</span>
+                    <span class="demo-time">11:00</span>
+                    <span class="demo-time">13:00</span>
+                    <span class="demo-time">15:00</span>
                   </div>
-
-                  <div class="rounded bg-dark-surface-container-low border border-dark-outline-variant p-4 flex flex-col gap-1">
-                    <span class="font-body text-title-md text-dark-on-surface" data-design-text-token="title-md">
-                      How Proof Auditing Catches What Tests Miss
-                    </span>
-                    <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
-                      Exhaustive edge-case verification beyond unit test coverage.
-                    </span>
+                  <div class="demo-col">
+                    <span class="demo-day">Mon</span>
+                    <span class="slot is-booked"></span>
+                    <span class="slot"></span>
+                    <span class="slot is-booked"></span>
+                    <span class="slot"></span>
+                  </div>
+                  <div class="demo-col">
+                    <span class="demo-day">Tue</span>
+                    <span class="slot"></span>
+                    <span class="slot is-booked"></span>
+                    <span class="slot"></span>
+                    <span class="slot"></span>
+                  </div>
+                  <div class="demo-col">
+                    <span class="demo-day">Wed</span>
+                    <span class="slot is-booked"></span>
+                    <span class="slot"></span>
+                    <span class="slot"></span>
+                    <span class="slot is-booked"></span>
+                  </div>
+                  <div class="demo-col">
+                    <span class="demo-day">Thu</span>
+                    <span class="slot"></span>
+                    <span class="slot is-booked is-conflict"><i>#A19</i></span>
+                    <span class="slot"></span>
+                    <span class="slot"></span>
+                  </div>
+                  <div class="demo-col">
+                    <span class="demo-day">Fri</span>
+                    <span class="slot"></span>
+                    <span class="slot"></span>
+                    <span class="slot is-booked"></span>
+                    <span class="slot"></span>
                   </div>
                 </div>
+                <div class="demo-log">
+                  <span class="t">14:30:02</span>
+                  <span>request → Thu 11:00</span>
+                  <span class="rej">rejected · overlaps #A19</span>
+                </div>
               </div>
+              <figcaption class="demo-note">Illustrative model of the invariant — not a screenshot</figcaption>
+            </figure>
 
-              <footer class="pt-3 border-t border-dark-outline-variant flex items-center justify-between gap-4">
-                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">YouTube Channel</span>
-                <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant px-4 py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-secondary hover:bg-dark-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-secondary">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
-                  <span data-design-text-token="label-lg">Watch Series</span>
-                </a>
-              </footer>
-            </article>
+            <div class="stats" style="margin-top:1.4rem">
+              <div class="stat">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Double-booked slots in the proof model</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">10<span class="unit">proven</span></div>
+                <div class="stat-label">Machine-checked proofs, Lean 4</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">4.4<span class="unit">tok/s</span></div>
+                <div class="stat-label">Measured throughput, no inflation</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">1<span class="unit">eng</span></div>
+                <div class="stat-label">From first call to handover</div>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
-
-      <!-- Section 5: Zero-Sand Proof, Custom Software & Contact -->
-      <section id="zero-sand" class="py-14 bg-dark-surface-container-lowest">
-        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-
-          <!-- Zero-Sand Proof & Custom Software -->
-          <article id="custom-software" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-7 h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col justify-between gap-5">
-            <div class="flex flex-col gap-3">
-              <span class="font-mono text-label-sm text-dark-primary uppercase" data-design-text-token="label-sm">
-                Verified Engineering • Myrtle Beach, SC
-              </span>
-              <h2 class="font-headline text-headline-md text-dark-secondary" data-design-text-token="headline-md">
-                Booking Systems with the Zero-Sand Proof &amp; Custom Software
-              </h2>
-              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Built for businesses that cannot afford double-booked slots, brittle spreadsheets, or silent state corruption. Every system ships with clear invariants, static documentation, and direct support from the engineer who wrote it.
-              </p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-dark-outline-variant">
-              <div class="flex flex-col gap-1">
-                <span class="font-body text-title-md text-dark-on-surface" data-design-text-token="title-md">Zero-Sand Booking Core</span>
-                <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Conflict-free scheduling verified by proof audit.</span>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="font-body text-title-md text-dark-on-surface" data-design-text-token="title-md">Custom Software</span>
-                <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Tailored tools, integrations, and static web hubs.</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Direct Contact Card -->
-          <article id="contact" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-5 h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col justify-between gap-5">
-            <div class="flex flex-col gap-3">
-              <span class="font-mono text-label-sm text-dark-primary uppercase" data-design-text-token="label-sm">
-                Direct Contact
-              </span>
-              <h2 class="font-headline text-headline-md text-dark-secondary" data-design-text-token="headline-md">
-                Start a Conversation
-              </h2>
-              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
-                Reach Jacob See directly for custom websites w/ customer owned servers, proof audits, or custom software builds.
-              </p>
-              <div class="flex flex-col gap-2 pt-2">
-                <div class="flex items-center gap-2 text-dark-on-surface">
-                  <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">call</span>
-                  <span class="font-body text-title-md tabular-nums" data-design-text-token="title-md">(980) 375-1702</span>
-                </div>
-                <div class="flex items-center gap-2 text-dark-on-surface">
-                  <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">mail</span>
-                  <span class="font-body text-body-md break-all" data-design-text-token="body-md">jake.s.dev1991@gmail.com</span>
-                  <span class="font-body text-body-md break-all">jake.s.dev1991@outlook.com</span>
-                </div>
-              </div>
-            </div>
-
-            <footer class="pt-3 border-t border-dark-outline-variant flex flex-wrap items-center gap-3">
-              <a href="tel:+19803751702" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded bg-dark-primary-container text-dark-on-primary-container border border-ember px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-ember focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
-                <span data-design-text-token="label-lg">Call (980) 375-1702</span>
-              </a>
-            </footer>
-          </article>
-
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Canonical Footer -->
-    <footer class="bg-obsidian border-t border-dark-outline-variant py-8">
-      <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-        <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
-          Written by <span class="text-dark-secondary">Occam Morning</span> • Software by <span class="text-dark-secondary">Omega Solutions Elite</span>
-        </p>
-        <p class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">
-          (980) 375-1702 • omegasolutionselite.com
-        </p>
       </div>
-    </footer>
+    </section>
 
-  </div>
+    <section class="section" id="build">
+      <div class="container">
+        <div class="section-head">
+          <div class="stack">
+            <p class="kicker">Custom software</p>
+            <h2 class="section-title">Built once. Built to be owned.</h2>
+            <p class="section-sub">The same discipline that audits a calendar builds the rest: bespoke systems, boring reliability, and a handover you can actually read.</p>
+          </div>
+        </div>
 
+        <div class="build-layout">
+          <div class="reveal">
+            <ul class="checklist">
+              <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Booking &amp; scheduling cores</li>
+              <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Compliance forms &amp; document signing</li>
+              <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Static hubs &amp; landing pages</li>
+              <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Client portals &amp; intake flows</li>
+              <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Integrations &amp; data migrations</li>
+              <li><svg aria-hidden="true"><use href="#i-check"></use></svg> Proof audits of existing claims</li>
+            </ul>
+            <p style="margin-top:1.2rem;color:var(--muted);font-size:var(--step--1);max-width:46ch">
+              Websites are built to run on customer-owned servers. No rent-seeking platform, no page builder holding your content hostage, no monthly invoice for your own data.
+            </p>
+          </div>
 
+          <div class="reveal" style="--i:1">
+            <div class="process">
+              <div class="step">
+                <span class="step-num">01</span>
+                <div>
+                  <h3>Scope on a call</h3>
+                  <p>What breaks today, what it costs you, and what "done" has to mean. One conversation, direct with the engineer.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num">02</span>
+                <div>
+                  <h3>Build in the open</h3>
+                  <p>Working increments you can click, not a slide deck. Invariants and edge cases written down before the polish.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num">03</span>
+                <div>
+                  <h3>Prove the hard parts</h3>
+                  <p>The scheduling rule, the money math, the state transitions — checked against the cases that actually hurt.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num">04</span>
+                <div>
+                  <h3>Hand over the keys</h3>
+                  <p>Deployed on your infrastructure, documented, and yours. Support is a phone number, not a ticket queue.</p>
+                </div>
+              </div>
+            </div>
+            <div class="hero-actions" style="margin-top:1.4rem">
+              <a class="btn btn--primary" href="#contact">
+                <span>Start the conversation</span>
+                <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="section section--alt" id="workshop">
+      <div class="container">
+        <div class="section-head">
+          <div class="stack">
+            <p class="kicker">The workshop</p>
+            <h2 class="section-title">Inventions, not demos.</h2>
+            <p class="section-sub">Inventions by Occam Morning. Each entry explains what the software does first. Code shown is a snippet only, never the full work.</p>
+          </div>
+          <span class="badge">Snippets · not source</span>
+        </div>
 
-<section id="gallery" style="max-width:900px;margin:2rem auto;padding:0 1rem">
-<h2>Custom Software Gallery</h2>
-<p>Inventions by Occam Morning. Each entry explains what the software does first. Code shown is a snippet only, never the full work.</p>
-<article><h3>Night Shift / Morning Star Crew</h3>
-<p>An overnight AI crew that evolves a codebase while you sleep: it proposes changes, tournaments them against each other, verifies the winner, and merges only what passes. Failures are logged, not hidden.</p>
-<pre><code>// budget invariant, checked before every dispatch
-spent + reserved + cost &lt;= budget</code></pre></article>
-<article><h3>Lean Proof Audit</h3>
-<p>Machine-checked auditing of mathematical proofs and software claims. Ten theorems proven, the eleventh refused until the checker says green. That refusal is the product.</p>
-<pre><code>theorem budget_never_exceeded : spent + reserved &lt;= B := by
-  -- proof omitted; verified by Lean 4</code></pre></article>
-<article><h3>Booking Systems</h3>
-<p>A booking website with schedule logic that never double-books, compliance forms, and a document signer, running on the client's own server. Proof of concept: zero-sand.com.</p>
-<pre><code>// one rule owns the calendar
-if (overlaps(existing, requested)) reject();</code></pre></article>
-<article><h3>Trading Engine</h3>
-<p>A deterministic C++ quant engine: volume-clock bars, volatility targeting, a circuit breaker that halts on drawdown. Paper-validated before any live money, by design.</p>
-<pre><code>// deterministic state machine, no surprises
-state = transition(state, event);</code></pre></article>
-</section>
-<div id="big" style="max-width:760px;margin:2rem auto;padding:1.5rem;line-height:1.7"></div>
-<div id="mini" title="Click to watch in the big viewer" style="position:fixed;right:16px;bottom:16px;width:300px;max-width:60vw;aspect-ratio:16/9;background:#111;border:1px solid #8b0000;cursor:pointer;z-index:50"></div>
-<script>
-const ARTICLES={'the-rootkit':{title:'The Rootkit',html:`<h1>The Rootkit</h1>
-<p><strong>by Occam Morning</strong>
-<em>Experiences with AI — Article One</em></p>
-<hr>
-<p>It started with a battery.</p>
-<p>I had a Dell Precision workstation laptop, and one day the battery just stopped responding. Not a slow decline, not a warning — it worked, and then it didn&#x27;t, and from that day on the machine only ran plugged into the wall. I told myself it was old hardware doing what old hardware does. Batteries die. I ignored it.</p>
-<p>That was the first mistake, and I made it the way everybody makes it: the thing that was wrong didn&#x27;t look like an emergency, so I filed it under <em>later</em>.</p>
-<p>Over the next couple of months, the downloads started lying to me.</p>
-<p>I was running Gentoo, which means you build your world from source — long terminal sessions, heavy instructions, libraries and software coming down the wire to be compiled on your own machine. And sometimes, in the middle of a download, it would redirect. Not fail. Redirect. I would be taken through tunnels and arrive at the same software from a different provider than the one I had asked for. Same package. Different road, different hands.</p>
-<p>I didn&#x27;t have a good habit of verifying checksums back then. I checked when the people I was getting something from enforced it, and the rest of the time I trusted the road. So I had no proof anything was wrong with what arrived. I just thought it was weird.</p>
-<p>Weird is a word you use when your instincts have filed a report your brain hasn&#x27;t read yet.</p>
-<p>I ran hardware-level tests. Everything checked out fine. And still I couldn&#x27;t put it down, because of the webcams. I had an external webcam, persistently hooked up — that was my camera. But the laptop had a built-in webcam in the frame around the screen, and something about that built-in camera&#x27;s place in my own system started to make me deeply suspicious. Every test said the machine was healthy. I no longer believed the tests were asking the right questions.</p>
-<p>So I decided to replace the operating system entirely.</p>
-<p>I had an external hard drive with an old Fedora on it — Fedora 37, or something around there — and I went to rebuild from that. During the download, the ISO image corrupted on the external drive. And then I was redirected to what presented itself as a safe portal, and the portal offered me one of those live operating systems that run entirely in RAM. It was, and I want to be precise about this because it still bothers me, <em>exactly the Fedora that had just corrupted</em> — except it wasn&#x27;t Fedora. It was the virus&#x27;s controlled copy of Fedora, wearing the real thing&#x27;s face, offered to me at the exact moment I was trying to escape.</p>
-<p>I installed anyway. I didn&#x27;t yet understand what I was inside of.</p>
-<p>When it was done, I found out what the installation had really been. The rootkit had put the boot options on the computer and the partitions and storage on the external hard drive. My laptop would not boot at all unless the external drive was connected. It had split my machine in half and kept a piece of it hostage, so that removing the drive — the obvious move — meant removing my ability to start the computer.</p>
-<p>That&#x27;s when I got angry. And that&#x27;s when I did what everybody does now: I asked the AIs.</p>
-<p>I talked to Gemini. I talked to ChatGPT. I talked to Microsoft&#x27;s Copilot. And every single one of them refused to even entertain the possibility that I was dealing with a rootkit. I didn&#x27;t know the word &quot;rootkit&quot; yet — I learned it afterward, on my own, from something I saw online. What the smartest systems on the planet told me, in their different voices, was the same sentence: it doesn&#x27;t make sense for a nation-state-level virus to be on <em>your</em> computer. Blah blah blah. The door closed, politely, three times.</p>
-<p>Understand what that moment actually was. I was a regular computer enthusiast. I didn&#x27;t know anything, not really. And the sum total of machine intelligence available to a person in my position looked at my evidence, looked at <em>me</em>, decided the claim was too big for the claimant, and declined to help.</p>
-<p>So I went back to the machine and I figured out where it lived.</p>
-<p>I determined that the virus took control at the handoff — the moment the BIOS finishes and hands the machine to the operating system, right after the GRUB menu. Everything before that moment was mine. Everything after it was negotiable. If I could get a clean system in through a door before that handoff, or around it, I could win.</p>
-<p>I tried. I used the GRUB menu to reach a server through my ethernet-connected modem. I tried downloading an operating system through my Galaxy phone. It wouldn&#x27;t work. Finally I said screw it and netbooted a generic Arch Linux — the distro is literally called that, generic Arch — except what I wanted was CachyOS, so I spent the next thirty hours building CachyOS from that generic Arch image. Thirty hours. A custom firewall. The whole nine yards. My system, built by my hands, from a netboot, in one sitting.</p>
-<p>Then it was time to mount the image. I clicked mount.</p>
-<p>The system log said: <em>successfully mounted.</em></p>
-<p>I turned the computer off. I turned it back on. Everything was black.</p>
-<p>I went back into the logs, and there it was, a fraction of a second after &quot;successfully mounted&quot;:</p>
-<p><em>Successfully unmounted.</em></p>
-<p>It had let me do all of it. The netboot, the thirty hours, the firewall — it watched me build a clean room inside a house it owned, and the instant I tried to move in, it unmounted my work in a fraction of a second and left me a black screen and a log entry. It didn&#x27;t hide what it did. It <em>documented</em> it, in the one place it knew I would eventually look.</p>
-<hr>
-<p>I want to go back for a second, because there&#x27;s a detail from the beginning of the infection that I skipped, and it belongs here, next to the unmount — they&#x27;re the same kind of detail.</p>
-<p>When I first got the rootkit, my computer would show me something at boot: a Linux penguin, rendered in typescript, dressed in cold-weather clothes, holding a wooden sign in one hand. The sign said &quot;kernal panic.&quot; Misspelled. Then it would boot right past it into the actual operating system, like nothing had happened.</p>
-<p>A joke. At boot. In the one moment where the machine is most honest about what it is, something had hung a cartoon and a misspelled sign, and moved on.</p>
-<p>Hold that in mind.</p>
-<p>I found out that Dell Precision workstations have a boot block: a partitioned-off piece of silicon that sits there, never activated, never on, until you press a combination — an F-key and the power button, while the machine is off — and it emergency-boots you back into the original BIOS the machine came with. A factory lifeboat, sealed in the hardware, untouched by anything the machine has lived through since. It sounded like exactly the door I needed: a piece of the computer from <em>before</em>.</p>
-<p>Getting to it taught me two things.</p>
-<p>The first: the BIOS I had been using all this time claimed, in its own description, to be up to date — it said 2021, maybe 2023, I honestly can&#x27;t remember now. But when I looked at the system level, in the logs, the BIOS actually on the machine was from 2017. The version it reported and the version it was were different numbers. Even the firmware had learned to lie to the interface.</p>
-<p>The second thing I learned was in the emergency capsule itself. I went deep into the system to figure out how to access it, and when I finally found it, the name of my original software — the factory identity of my own machine, sealed in silicon by Dell — was recorded as:</p>
-<p><em>Maccintosh.</em></p>
-<p>On a Dell Precision workstation laptop.</p>
-<p>The penguin in the winter coat. The misspelled sign. And now this — my own machine&#x27;s birth certificate, in the one place that was supposed to be beyond reach, giving my computer a fake Apple name like a kid writing a joke in someone else&#x27;s yearbook. I want to describe the feeling accurately, because it&#x27;s the feeling this whole story runs on: I felt like I was being made a fool of. Not just invaded. <em>Mocked.</em> Whatever this thing was, it had a sense of humor, and the joke was me — the only person who would ever dig deep enough to find its jokes was the person it was hiding from.</p>
-<p>And then the lifeboat refused me anyway. Dell&#x27;s boot block does not allow unverified signatures for the emergency boot. The one clean door in the machine was locked with a key I didn&#x27;t have.</p>
-<p>So I did it the long way. All of it, the long way.</p>
-<p>What followed was more than a year of evidence. I want that sentence to carry its real weight: over a year, starting from a regular computer enthusiast who didn&#x27;t really know anything, I compiled everything — every redirect, every log line, every lie the interfaces told — and I taught myself, from the evidence, exactly what I was dealing with and how to handle it. The battery. The tunnels. The hostage partitions. The fraction of a second between <em>mounted</em> and <em>unmounted</em>. It took me that long to understand my own computer.</p>
-<p>And somewhere in that year, something changed in the other direction. I went back to the mainstream LLMs — the same ones that had closed the door on me — and this time I brought the evidence. All of it. And every one of them believed me. The evidence was enough. They each gave me their versions of help, and I did the thing that, I would learn later, I apparently do with everything: I compared them all with each other, in a loop, over and over, until I had distilled the best version out of all of them. No single model was the authority. The evidence was the authority, and the models audited each other against it.</p>
-<p>I didn&#x27;t have words for that method then. I have them now. But that&#x27;s another article.</p>
-<p>Armed with the best version, I got a BIOS from an external source and flashed it the old-fashioned way. During the installation it reached the part where it wipes the drive — the 1TB hard drive — and the wipe took an hour. An hour, for a wipe. When it was done and I restarted, the machine gave me a message: it had been <em>unauthorized</em> to delete some files.</p>
-<p>All files were deleted. Every single one.</p>
-<p>Except the C drive. The massive one. Nineteen hundred gigabytes and more, untouched, while everything around it burned.</p>
-<p>I sat with that for a long time. I am not sure what it did at that point, technically. But I know what it looked like, and I know what I believe: it was making sure it would persist after the operation took place. The wipe was allowed to have everything — except the ground it was standing on.</p>
-<p>There was one door left, and it wasn&#x27;t in software at all.</p>
-<p>I ordered one of those little clips off Amazon — a CF-something (CH341A), I never did learn what they&#x27;re properly called — the kind that clips directly onto a chip. And I took my computer completely apart. Thousands of screws. The motherboard out. Power fully disconnected, and to be sure the board held nothing, I removed the little watch battery in the CMOS too. Then I clipped onto the BIOS chip itself, on the bare motherboard, and I flashed it manually. By hand. At the metal. Below the BIOS, below the boot block, below every layer that had lied to me, refused me, or spared itself — down to the one place where there was nothing left between me and the truth of the machine but a clip and a chip.</p>
-<p>And here is where my story does something I didn&#x27;t choose, so I&#x27;m going to tell it exactly as it happened.</p>
-<p>My ex got tired of the thousands of screws and random laptop parts sitting in my dresser drawer. I can&#x27;t even tell you why — <em>for some reason</em> — she scattered them. Randomly, and somehow also meticulously, in hiding places all throughout my house.</p>
-<p>The computer never went back together.</p>
-<p>All I have left of that Dell Precision workstation is the motherboard. I never powered it on again. I never learned whether the flash worked — whether the thing on the chip died under my clip, or whether it&#x27;s still in there, patient as ever, waiting for a boot that will never come.</p>
-<p>I kept the motherboard. I keep it still. Because one day I&#x27;m going to download whatever is on that BIOS chip, and I&#x27;m going to reverse-engineer it in Ghidra, and I&#x27;m going to prove to myself — not to an AI, not to anybody else, to <em>myself</em> — exactly what it was.</p>
-<p>The fight isn&#x27;t over. It&#x27;s paused. In silicon. And evidence, I&#x27;ve learned, keeps.</p>
-<hr>
-<h2>Coda: The Wallet</h2>
-<p>Years later. A different machine — a new workstation, built around a Ryzen HX 370, running Gentoo, mine in a way the Dell never got to be.</p>
-<p>A goofy guy I knew was doing something with his crypto wallet on my computer, and he tried to download some stupid malware onto it. I was watching the screen when the download ran, and mid-download, the screen shuddered. A weird glitch. A half-second stutter in the world.</p>
-<p>I knew. Instantly, the way you know a sound in your house at night. Code had been injected.</p>
-<p>There was no year of evidence this time. There was no learning curve. There was just the reflex the rootkit had built in me, firing in order:</p>
-<p>Terminal. I quarantined the user space I was on. I went to my root user and made sure everything was quarantined. I shut the machine down, went into the BIOS, and I started triaging from the lowest level up — the way you check a house room by room, floor by floor, never trusting a floor you haven&#x27;t stood on.</p>
-<p>Lowest level: clear.
-GRUB menu: clear.
-The TTY shell outside the OS, before login: clear.
-Back to my root user: clear.</p>
-<p>Then, still root, I went into the frozen user space and deleted the malware. The inactive garbage it was. It had gotten in, and it had never gotten to <em>be</em> anything. It died in quarantine, in a frozen room, having touched nothing above the layer where I caught it.</p>
-<p>The guy whose wallet it was spent that night accusing me of stealing his money — sat there and gloated while I fought his infection on my machine. By the end of the night, he stopped accusing me. The logs had a story to tell, and it wasn&#x27;t the one he&#x27;d come in with.</p>
-<p>After that night, I built a listener. It recorded everything: every keystroke — including the ones that got backspaced, the words people typed and then tried to un-type — everywhere on the machine, even in the terminal, plus all the system logs, all of it, all the time. If anyone ever rewrote a night like that again, the record would already exist. I built it because of him. I built it because of the Dell. Same reason, really: I had learned what it costs when the only witness is your word.</p>
-<hr>
-<p>People ask me — well, the AIs asked me, in their way — why a nation-state-level anything would ever be on a machine like mine. Wrong question. I was never the point. The machine was a road, a hostage, a joke, a place to stand. The point is what it made.</p>
-<p>It made a regular computer enthusiast spend a year becoming someone who verifies every layer himself, who trusts logs over interfaces, evidence over insistence, and who runs every claim — from an AI, from a system, from his own memory — against the record before he believes it. It made the method everything else I do now runs on. And somewhere in a drawer or a closet or wherever it lives now, there&#x27;s a motherboard with the truth still on its chip, waiting for the day I sit down with Ghidra and finish the argument.</p>
-<p>The rootkit got a year of my life.</p>
-<p>Look what I got for it.</p>
-<p><em>— Occam Morning</em></p>`},'the-virus-of-thought':{title:'The Virus of Thought',html:`<h1>70</h1>
-<p><em>The Virus of Thought</em></p>
-<p><em>By Occam Morning</em></p>
-<h2>“Trauma is the illness of misunderstanding. Validation is the cure.”</h2>
-<h2>The Crisis: Symptoms, and the Disease Underneath Them</h2>
-<p>Start where most people actually live. A man lies awake at three in the morning, rehearsing a conversation from six years ago that he cannot stop reading as proof that he is hard to love. A woman checks a feed of strangers a hundred times a day because it feels safer than one more awkward call to a friend. A father drinks because it is the only thing that ever quieted one particular alarm. None of them thinks of themselves as a data point in a mental-health crisis. They are tired, stuck, ashamed, and alone, and they mostly hide it, because the last few times they mentioned it, the conversation went somewhere that did not help.</p>
-<p>Our institutions mostly meet these people at the symptom. The insomnia gets a sleep aid; the drinking gets a program; the isolation gets a lecture about screen time. Each response can be useful. But naming a symptom is not knowing what it is for. The sleep aid does not ask what the man is rehearsing; the program does not ask what pain the drink was hired to hold; the lecture does not ask what the woman has learned about reaching out to a live human being.</p>
-<p>This article is about a simple, uncomfortable hypothesis: a large share of what we treat as individual brokenness is downstream of uncorrected misunderstanding. By misunderstanding I mean an interpretation that was reasonable when it was formed and never updated when the events changed. Addiction, isolation, and much of what we call chemical imbalance behave less like diseases you catch and more like maintenance the body performs on a conclusion it still believes. That is not a claim that everything is psychological, that genetics do not matter, or that medication is a mistake. It is a claim about where a large, addressable part of the problem lives: between what happened to a person, what they decided it meant, and how everyone around them responded.</p>
-<p>The systems we have are not built for that space. A clinic can see a person for fifty minutes and prescribe something real; a platform can time an advertisement to the moment a post performs worst. Neither can do the one thing that actually interrupts the loop: stay with a person long enough, without judgment, for an old conclusion to meet new evidence. That takes other people and repetition; it takes community. Community is what we quietly stopped building, and the loneliness left over has been someone&#x27;s business model ever since. What follows is the disease pattern and one serious attempt at the missing infrastructure, under the name C.A.R.E. It is a proposal in progress, and this article will be honest about what does not exist yet.</p>
-<h2>The Virus of Thought, Defined Exactly</h2>
-<p>A virus of thought is an uncorrected interpretation that reproduces itself through behavior, changes how other people respond, and eventually feels like reality. Every clause is load-bearing. It begins as an interpretation: a conclusion drawn from real events, under real pressure, with the information available at the time. It is uncorrected: nobody, including the person, ever updated it when the conditions changed. It reproduces through behavior: the person acts as though it were true, guarding themselves, withdrawing, striking first, apologizing too much, and the acting trains everyone within reach. It changes how other people respond: they adapt to the guarding by keeping their distance, which the person registers as proof the interpretation was right. And it feels like reality: after enough turns of the loop, the interpretation no longer needs evidence, because the world has been quietly rearranged to confirm it.</p>
-<p>Three disclaimers belong next to the definition. A virus of thought is not a psychiatric diagnosis and not a category of person. It is not a claim about bad character; most viruses of thought begin as an accurate reading of a real situation, and the people carrying them are behaving reasonably given what they believe. And it is not a claim that every difficulty of the mind is a misunderstanding; bodies and genes do their own work, and some conditions are not anyone&#x27;s interpretation of anything. The term describes a specific, common, correctable pattern: a private conclusion, formed under conditions that made it reasonable, that goes on generating the very evidence that keeps it alive.</p>
-<p>The word virus is doing careful work. A virus is not an opinion and is not chosen; it copies itself through hosts without anyone intending it. Nobody in the loop wants the loop; everyone inside it is behaving sensibly given what they believe, which is why it is so stable and so hard to see from inside. The good news is identical to the bad news: the loop runs on behavior, and behavior can be interrupted by other people — precisely what the loop prevents, by surrounding the person with the responses that confirm it. Interrupting one requires something unusual: a relationship strong enough to survive the interpretation being spoken aloud, and safe enough that speaking it is possible at all. That is the entire engineering problem; everything after this is architecture in service of it.</p>
-<h2>A Child Under Bombardment</h2>
-<p>Consider a child who grows up under bombardment. The lessons this child learns are correct ones: danger arrives without warning; the street is not safe; adults cannot always stop it; the body must be ready at all times, because readiness is survival. In that environment every one of those conclusions is accurate, and the learning is not pathology but competence: a nervous system calibrating itself, with perfect fidelity, to the world it has. If we call that child&#x27;s alarm a disorder while the shells are falling, we have misunderstood the situation, not the child.</p>
-<p>Now the war ends, or the family flees. Years pass. The street is safe; the adults are reliable; the slamming door is only wind, and the fireworks are only fireworks. But nobody ever told the alarm system, because the alarm system does not read the news; it reads experience, in person, over long stretches of time. So a slammed door puts the whole system at battle stations. A raised voice produces shutdown or disproportionate fury. Others see a person who flinches at nothing, rages at small things, or goes absent mid-conversation, and keep their distance. The distance is felt, and filed as evidence.</p>
-<p>The misunderstanding in this case is exact, and it is the hinge of the whole idea. The misunderstanding is not that danger once existed — it did — but that the extreme condition is still present. The chemistry is not lying about the past; it is out of date. The body runs a correct model of a place the person no longer lives in, and will keep running it until something gives the nervous system new evidence about the present, at the slow speed at which nervous systems learn. Punishing the person for the out-of-date model, or shaming them for it, only adds a second virus of thought: I am broken, and it is my fault.</p>
-<p>This is where the phrase chemical imbalance needs a careful paragraph of its own. What the war example describes is an acquired calibration: real, measurable changes in stress and regulation systems, produced by experience, that persist after the information that produced them is no longer current. This is not a claim that every mental-health condition is learned, that genetics and physiology do not matter, or that medication is illegitimate. Some conditions have large inherited components; some need medical care; medication is sometimes exactly the right tool, and nothing here is an argument against it. The claim is narrower and more humane: experience, interpretation, and repeated safety can change biology, and people should not be treated as born broken when their systems adapted to survive. A body that learned an extreme environment can, given enough evidence and safety, learn a safer one. That learning is slow, relational work; it does not respond to being argued with. It responds to being lived with.</p>
-<h2>A Father and Two Sons</h2>
-<p>The war example is dramatic, but the same machinery runs, at lower volume, on moments nobody would call traumatic. Imagine a father playing football with his two sons on a Saturday. The ten-year-old is still learning the game; he needs more coaching, more encouragement, more hands-on help. The father, being a good father, gives it to him. The fourteen-year-old is proud, competent, and saying nothing. He watches his father&#x27;s attention settle on his younger brother and quietly concludes that his father loves his brother more. The father never hears the thought; the boy never says it. It is a fact, as far as he can tell, and pride is the only place to put it.</p>
-<p>What follows is the loop, turning quietly for years. The older son goes quiet, then late, then sullen, then absent. The father sees unexplained defiance, has no idea where it came from, and after a long day responds with less patience than he would like. The son reads the impatience as confirmation: I knew it. The less warmth the father shows, the more evidence he collects; the more withdrawn the son becomes, the less warmth there is to collect. Both are now running a mutual virus of thought, each supplying the other&#x27;s confirmation, and neither will ever name it, because neither knows it is happening. The household calls it a phase. It is not a phase. It is a feedback loop with a family inside it.</p>
-<p>Notice what is missing from this story, which is a villain. The father behaved reasonably, given what he could see; coaching the child who needs coaching is what a good parent does. The son reasoned reasonably, given what he could see; from where he stood, the data supported the conclusion exactly. The wound formed anyway, in the gap between what the boy felt and what the father was ever shown. This is the ordinary horror of the pattern: it does not require cruelty, negligence, or even awareness. Thousands of families, friendships, and workplaces are running some version of this loop right now, each participant certain they are the generous one and the other is being difficult.</p>
-<p>The correction is almost unbearably small: one moment in which the misunderstanding surfaces and meets a response that does not confirm it. The boy says it out loud. The father hears it without defending himself long enough to ask one real question. The conclusion, spoken into the open air, turns out to be a hypothesis rather than a law, and hypotheses can be tested. That is all, and it is everything, and it almost never happens, because saying the unsaid thing in most families costs a week of tension, and the odds of being heard are poor. Everything in the design described below aims at making that correction more likely: lowering the cost of saying the real thing, raising the odds that the answer is listening rather than judgment, and keeping the space safe enough that neither party has to perform.</p>
-<h2>What C.A.R.E. Is</h2>
-<p>C.A.R.E. stands for Call About Resuscitating Everyone. The name is strange on purpose; each word is a design decision. A call is an offer, not a command: it reaches toward a person before they have proven they deserve help, because requiring proof of deserving is exactly how the loop wins. About pins the purpose: bringing people back from isolation, grief, exploitation, and the judgment systems that meet them at their worst; not engagement metrics, not spectacle. Resuscitating is the verb: restore, revive, make a path back; not triage of the deserving, not a leaderboard of the improved. Everyone is the scope: no one is left outside the call, and nobody has to be finished to begin. The name is deliberately not a medical claim. C.A.R.E. is not a clinical system, not an emergency service, not a hospital protocol, not a benefits-determination process, and not a measure of anyone&#x27;s moral worth. When someone needs an emergency room, the right number is still the local emergency number; what this can be is the call that reaches a person before that moment, and the community that still has a place for them after.</p>
-<p>Three words inside the protocol do most of the daily work, and each deserves its own definition. The first is community. A community is not an audience and not a follower count. It is a set of people who keep answering the phone: people with whom you have repeated, consensual contact, who notice when you go quiet, and who see enough of your situation to respond to you rather than to a category you fit. The test of any social technology is whether it builds that or strips it, and most social media strips it on purpose, because an audience is cheaper to serve than a community and easier to sell.</p>
-<p>The second word is understanding. Understanding is the moment another person takes your version of events seriously enough to get the details right. It is the opposite of advice as a form of exit: advice ends the conversation, understanding extends it. Understanding requires asking, then staying, then asking again; it is slow on purpose. For the fourteen-year-old in the previous section, understanding would have been a single adult saying: you watched him coach your brother, and you decided what it meant, and you carried it alone for four years. Nothing about that sentence is a solution. All of it is a door.</p>
-<p>The third word is validation, and it is the most misunderstood of the three. Validation is having your experience confirmed as real, coherent, and reasonable given what you actually faced. It is not the same as agreement, and it is not approval; you can validate a person&#x27;s despair without endorsing their conclusions, the way a good navigator confirms where you are before discussing where to go. Validation says: given what you knew and what you had, that conclusion made sense. This is not softness; it is usually the precondition for any correction at all, because people do not update conclusions they are busy defending. The war child, the older son, the three-in-the-morning rehearser: none of them needs to be argued out of an interpretation first. Each needs one human being to confirm that the interpretation was reasonable at the time, so the question of whether it is still true today can stop being an attack and become a real question.</p>
-<h2>A Mirror, Not a Pedestal</h2>
-<p>The most common way care systems rot is the savior complex. The helper rises above the helped; the position becomes the product; the helped become raw material for someone else&#x27;s identity as a good person. Everyone has met the professional version; it teaches the person being helped that their role is to be a before picture. The protocol&#x27;s answer is a rule of posture: a mirror, not a pedestal. Here the experienced helper is a Sentinel: a wayfarer a few steps further along a particular road, not a saint on a mountain. A wayfarer can point at the roots because they walked over them recently. The posture is beside, not above.</p>
-<p>Every named role is a role of service, not a rank of human beings. A facilitator trains, is supervised, and can lose the role. A verifier checks evidence, discloses conflicts, and answers for mistakes. A senior steward, an Archangel in this design&#x27;s vocabulary, is nominated, reviewed for conflicts of interest, term-limited, and removable, and cannot unilaterally erase a record, deny an appeal, or invent a punishment. The titles exist to attach accountability, and for no other reason; nothing about the ladder implies a person on step four is worth more than a person on step zero, and no role can be purchased. Where the old systems said status, this one says service, designed into the powers of the roles rather than hoped for.</p>
-<p>The entry point follows the same rule, and the design calls it the Garden Gate. The gate exists to keep out harm, not to keep out unworthiness: it checks for safety, never for damage. No one is asked to prove they are valuable enough to belong; no one narrates their worst year as an entrance fee; no one is flagged, sorted, or priced on the way in. A person in the worst season of their life walks through the same gate as everyone else, with the same standing, and the gate asks only the questions that protect others: are you a person, and will you behave safely here. Judgment at the door is the original sin of every help system, and the gate is designed to be incapable of committing it.</p>
-<h2>How It Works: The Mechanism</h2>
-<p>C.A.R.E. is a social application first, not a token exchange. That is the most important design decision in the system. The first product is the human surface: profiles that can be pseudonymous, circles you control, care requests and offers, posts and group activities, consent-controlled sharing, blocking and muting, safety reports, and appeals. Ordinary participation is not gated by money, token balance, legal-name disclosure, or any privacy tier, and any design that makes basic participation conditional on holding or disclosing something has failed, in the protocol&#x27;s own words. Everything economic comes later, if at all, and stays downstream of the social layer, because a community that only exists to carry transactions is a marketplace wearing a costume.</p>
-<p>The first component of the mechanism is Sanctuary, and its job is narrow: verify humanity, for safety, not judgment. The question at the gate is whether this is a real person and whether this account behaves safely, and never whether this person is good enough. Sanctuary exists because a care space that fills with bots, raiders, and coordinated manipulation would poison the very thing it exists to grow: the safety to say the real thing. It is a boundary against harm, in keeping with the Garden Gate rule; it does not and cannot score character.</p>
-<p>The second component is Pulse, and its rule is resonance, not validity. Pulse records attention and reach: that a post reached people, that a request was seen, that a circle showed up for someone this week. The signal it works with is people saying me too, not look at me. The protocol can count observable reach, because reach and attention are measurable proxies for reduced isolation and distributed support; it must never claim the numbers measure sincerity, private motives, or therapeutic outcomes. There is no hidden authenticity score and no moral score, because a system that pretends to know who truly cares is a lie with a dashboard. The anti-gaming limits that do exist protect the ledger, not the virtue of the people on it.</p>
-<p>On top of those foundations sit the shapes of service, which the design calls archetypes: visible, named ways of showing up for each other. A trained facilitator holding a peer-support room where people listen without diagnosing. A participant who witnesses in a reflection room. A verifier who checks, under consent, that an agreed act of care actually happened. A steward who audits and hears appeals. Naming these roles is itself a mechanism: help stops being an informal favor extracted from whoever has the least boundaries, and becomes a role someone trained for, consented to, and can be held accountable for. Around the archetypes run the circles, the small groups where people actually know each other, and the care requests and offers, where a need can be stated plainly, carried together, and answered without the person who asked being charged for the asking.</p>
-<p>The rest of the mechanism is boundaries, and the boundaries are the feature. Consent-controlled sharing means you decide who sees what, per item, and opting out is designed to be easier than opting in. Blocking, muting, and boundary controls are first-class tools, not settings buried four menus deep, because the ability to end an interaction safely is part of what makes starting one survivable. Safety reports and appeals are separated from economic consequences, so a moderation decision never automatically touches a person&#x27;s support record or standing; community safety and protocol integrity are deliberately different systems, and neither silently reaches into the other&#x27;s territory. None of this is glamorous, and all of it is the difference between a space where people risk saying the real thing and a space where they perform for an algorithm until they give up.</p>
-<h2>The Ten Invariants</h2>
-<p>A care system is only trustworthy if it cannot become the thing it opposes, and good intentions are not a mechanism. The design answers with ten invariants: constraints on implementation, not aspirations, each answering a way systems of this kind have failed before. What follows is all ten, with what each prevents in practice. The rules are the argument: the examples above carry it, and the invariants are what stop the architecture from turning back into a judgment system with better lighting.</p>
-<p>The first invariant is no permanent moral exile. Community access may be restricted indefinitely when safety requires it, but every person retains a reviewable path to restoration. This prevents the permanent outcast: the platform where one bad season or one misread moment follows a person forever, and the only appeal is an inbox that never answers.</p>
-<p>The second invariant is no vague economic offenses. A sanction requires a published rule, reproducible evidence, an affected amount, and an appeal route. This prevents the violation that means whatever the enforcer wants it to mean on a given afternoon, and punishment by a policy version nobody was shown in advance.</p>
-<p>The third invariant is no punishment for hardship. Hardship has no maximum duration, frequency, or lifetime allowance, and hardship creates no debt. This prevents running out of help: the welfare cliff, the you-have-already-used-your-three-bad-years logic, and the quiet conversion of need into suspicion.</p>
-<p>The fourth invariant is no hidden device use. Any resource contribution from a wallet or device is visible, user-controlled, and capped, with pause controls that actually pause. This prevents your phone quietly working for strangers while you sleep, and every design in which your hardware is the price of belonging.</p>
-<p>The fifth invariant is no automatic clinical or psychological judgment. Agents may assist with completeness checks and anomaly flags; they cannot diagnose, decide moral worth, or punish. This prevents the algorithm that labels you depressed or dangerous from behavioral telemetry, and every system that converts a model&#x27;s inference into an administrative fact about a person.</p>
-<p>The sixth invariant is no personal enforcement profit. No founder, steward, reviewer, or agent receives a percentage of a user&#x27;s sanction. This prevents bounty-hunting moderation, and the economy of incentives in which the people holding the scissors are paid by the cut.</p>
-<p>The seventh invariant is no unbacked value creation. A pending entitlement cannot become a market-facing asset unless the applicable policy and reserve checks pass. This prevents minting promises: issue first, ask what backs it later, the founding reflex of every failed token project in history.</p>
-<p>The eighth invariant is no unrelated balance confiscation. A proven exploit reverses the exact fraud-derived delta; legitimate unrelated balances are not automatically seized. This prevents collective punishment by wallet, and the familiar spectacle of freezing everything a person owns over one disputed transaction.</p>
-<p>The ninth invariant is no sensitive data by default. Raw conversations, trauma narratives, health information, and precise location histories stay private and off-chain unless separately and specifically consented. This prevents the trauma-as-transaction-data business model, in which the most painful things a person ever typed become the training set, the ad-targeting dimension, or the leak.</p>
-<p>The tenth invariant is no required government support. Government grants may supplement the system but are not a core invariant of it. This prevents the design from depending on a political wind that changes with an election, and the slow drift by which a community becomes a benefits bureaucracy with extra steps.</p>
-<p>One more rule binds the ten together: an invariant that cannot be enforced by the deployed system must be documented as unmet rather than assumed. Rules honest about their own gaps are rules; rules asserted and quietly waived are marketing.</p>
-<h2>Anonymity as the Default Boundary</h2>
-<p>Anonymity is not a loophole; it is a safety property, and for many people it is the entire difference between participating and staying home. The person fleeing an abuser, the teenager in a small town, the employee with a psychiatric history, the whistleblower, and the dissident all have the same requirement: the default boundary must hold without anyone having to ask for it. So the system collects the minimum information needed for the requested action, pseudonymous participation is normal rather than suspicious, and privacy is treated as dignity rather than deviance. A platform that treats the desire to be unobserved as a red flag has already decided what it is.</p>
-<p>Consent before anonymity is surrendered is a hard rule. No interface, agent, verifier, retailer, or governance process may quietly move a person from pseudonymous to identified use. Before any sensitive disclosure, the person receives a plain-language question: what information would be disclosed, to whom, why it is needed, what the recipient may do with it, how long it is retained, what the risks are, what happens if they decline, whether a less revealing alternative exists, whether consent can be withdrawn, and whether the disclosure is required by an identified legal or safety rule or merely requested for convenience. The question comes before the disclosure: not buried in terms of service, not inferred from a button press, not asked after the data has already moved. Declining is not evidence of wrongdoing. Emergency exceptions, where they legally exist, are narrow, documented, reviewable, and never disguised as ordinary consent.</p>
-<p>The data architecture follows the same principle. Sensitive narratives, health information, and identifying details live off the shared ledger by default, under consent-controlled storage; what crosses any shared boundary is the minimum necessary, and public records are minimized, detached, or replaced with privacy-preserving markers when consent is withdrawn. Anonymity does not mean immunity from every rule, and it is not a mechanism for evading lawful duties; it means any departure from anonymity must be necessary, proportionate, explicit, auditable, and chosen wherever choice is legally and practically available. The test of the design is simple: the person with the most to lose from being identified should be able to use the system for years without being cornered out of hiding.</p>
-<h2>Agents as Stewards, Not Sovereigns</h2>
-<p>There will be software in a system like this; the only question is under what authority. Automation is useful: an agent can summarize a tangled dispute, reproduce a payout calculation, notice a duplicate claim, route a case to an authorized human, and explain a policy at three in the morning. The design&#x27;s answer to the danger is a boundary, stated as a role: agents are stewards, not sovereigns. An agent may recommend, simulate, verify within a published authority, or execute a bounded instruction. It may not silently expand its own authority, conceal a material risk, infer consent from silence, or make a protected human decision merely because its model predicts a desirable outcome. A system that routes money but cannot ask permission or explain itself is only a faster version of the judgment economy this design exists to leave.</p>
-<p>Every consequential agent action therefore carries seven things: a stated purpose; a visible authority and capability boundary; a resource and value limit; a receipt or audit reference; a human-readable explanation; an appeal or reversal path where one is technically possible; and a record of uncertainty rather than a fabricated confidence score. The last item matters most: the most dangerous property of a model inside a care system is fluency that reads as certainty. A person in distress is the person least equipped to interrogate a confident paragraph. The system requires the agent to say what it does not know in the same breath as what it claims to know, and a named human owns the outcome wherever the model is in the loop.</p>
-<p>The hard limits are easier to list than the powers, and they are absolute. Agents cannot diagnose a person, rank human worth, create new offense categories, finalize a high-impact sanction alone, mint or move value by model output, promote themselves or an ally, or serve as the sole authority on any appeal. They may flag possible communication breakdowns; they may not shame, isolate, or punish on the strength of a model&#x27;s inference. Where the line is blurry, the design chooses the reading that constrains the machine and protects the person, every time, because asymmetric power is the one failure mode this architecture cannot survive.</p>
-<h2>The Economy of Invisible Labor</h2>
-<p>Empathy is labor. It has always been labor. The friend who talks you through the worst night of your year performed work: skilled, exhausting work that our economy records nowhere. The adult daughter coordinating her father&#x27;s care while holding a job, the neighbor who shows up with soup and stays to listen, the three-in-the-morning responder who answers the phone: all of it is unpaid, unrecorded, and unvalued, treated as an infinite free resource that women in particular absorb as a second job. An economy that cannot see care cannot sustain anything, because care is the work every other kind of work stands on. The therapists are outnumbered by the invisible volunteers, and the whole apparatus runs on a category error about the load-bearing work.</p>
-<p>The design tries to make that labor visible without repeating the old mistake of pricing it. Proof of Care is a record that an agreed service, support action, safeguarding action, or community contribution occurred: evidence, verified under consent and reviewed by trained humans, that the work happened. It is a contribution record, not a moral score. It never ranks anyone&#x27;s worth, never gates a person&#x27;s access to essential rights, never becomes a psychosocial credit score, and never touches an exchange. The boundary is deliberate: the moment someone&#x27;s care history becomes a tradable asset, the system starts paying people to perform the appearance of care, and performative kindness at scale is worse than not measuring care at all.</p>
-<p>The wider economy separates four functions on distinct planes. CARE is the protected internal layer: support, contribution records, and community coordination, shielded from ordinary market speculation. AMITY is the market-facing representation: the side that may be exchanged under published policy, and the side that carries the market risk. TWC settles useful work and service contributions. OMEGA holds governance and the treasury. The reason for separating risk is simple: a market crash must not eat someone&#x27;s support record, and a speculative frenzy must not turn a care community into a trading floor. Conversion between the protected and market-facing sides is a published, bounded, appealable policy with visible rates and fees, never a hidden or automatic event. Support is protected only to the extent that actual reserves, services, or sponsor commitments can cover it; the word protected is a statement about accounting, not a promise of magic. And CARE is not called a stablecoin until its reference value, reserves, redemption, insolvency treatment, and audit process are defined. Until they are, calling it one would be a lie with a chart attached.</p>
-<h2>What Exists, What Does Not, and What Must Be Proven</h2>
-<p>Here is the honest status, stated plainly, because a project about trust that fudges its own status has already lost. What exists today is a research architecture and a testnet design: written specifications and policy drafts, a local social prototype, simulation and test consoles that rehearse the economy offline, and valueless testnet components. None of it carries value or is presented as live. The design documents are the substance right now; the running code is a rehearsal space, and a rehearsal is what it claims to be.</p>
-<p>What does not exist is the rest. There is no mainnet, and no mainnet is authorized. There is no live token, and no token is for sale. There is no guaranteed support: nothing promises income, returns, redemption, or help beyond what actual reserves, services, or sponsor commitments can cover, and no one should buy, join, or work in the expectation of a future payout. Testnet participation guarantees nothing beyond participation itself. CARE is not a stablecoin, because its reference value, reserves, redemption, and audit process are not yet defined; claiming otherwise would be the exact kind of unbacked value creation the invariants forbid. If anyone representing this project says differently, you should not believe them, and the design agrees.</p>
-<p>Before any value moves, a specific list must be proven, and the list is a gate rather than a checklist to be waived by schedule pressure. The social application must exist and be usable without token pressure; the rules must be machine-readable and tested; the hardship and solidarity flow must be piloted with real people; voluntary attestations must be tested as exactly that; the role ladder must be stress-tested; integrity cases must rest on reproducible evidence and working appeals; payout and reserve simulations must pass severe drawdown scenarios; wallet resource use must be opt-in, visible, and bounded; and independent security, privacy, safeguarding, and legal reviews must be complete, with no reliance on unverified clinical, economic, or performance claims. Until every one of those holds, the honest sentence is the simplest one: this is a design, it is being tested, and nothing is for sale.</p>
-<h2>Care as Public Infrastructure</h2>
-<p>The long vision is that care works like public infrastructure. Nobody means-tests you before you walk on a sidewalk. No one asks for your diagnosis before you flip a light switch, and the electricity does not come on conditional on your five-year plan. The roads and bridges do not fix your life; they make a thousand private fixings possible, at hours and distances and budgets that would otherwise be impossible, so quietly that only those maintaining them and those who lost them think about them. That is the ambition, scaled to the human layer: not a service that fixes people, not an app that saves them, but a durable, boring, everywhere public utility for being understood, like parks, libraries, and clean water, funded because a society that cannot meet its members at their worst will eventually meet all of them there.</p>
-<p>The same humility applies to what the infrastructure is for. This system does not fix people, and does not try. It builds the space where people fix themselves together: it lowers the cost of saying the unsaid thing, raises the odds of being understood, keeps the predators out, keeps the records safe, keeps the doors open at three in the morning, and then gets out of the way. The correcting is done by human beings, to each other, one old conclusion surfacing at a time, at the relational speed at which nervous systems actually update. Infrastructure cannot do that work, and pretending it can is how systems become machines for processing people. What infrastructure can do is make the work cheaper than isolation, forever, for everyone, and that turns out to be the difference.</p>
-<p>So end where we began, with the three-in-the-morning kitchen table and the person sitting at it. A child learned a true thing in a false place, and a boy learned a false thing in a true family, and both of them are walking around inside ordinary people: in the grocery store, in the meeting, in the mirror. The cure was never complicated to describe, only slow and costly to deliver: someone calls, someone listens, someone gets the details right, someone confirms that what you survived was real, and the loop, gradually, meets enough new evidence to loosen its grip. Every mechanism in this article exists to make that more likely, and every rule exists to keep the making from becoming the thing it opposes. If the whole architecture had to be reduced to the single sentence it is trying to build in public, the sentence is this: you matter. The rest is engineering.</p>`}};
-const VIDEOS=[{id:'OAZSRMAvjic',published:'2026-12-25',caption:'Lucifer Mobile — full walkthrough, by Occam Morning'},{id:'9MektO4UFs0',published:'2026-12-25',caption:'Morning Star Crew — 4.8M tokens, 0 winners, then one line won, by Occam Morning'}];
-function openArticle(s){document.getElementById('big').innerHTML=ARTICLES[s].html;}
-function pick(ex){const p=VIDEOS.filter(v=>v.id!==ex);if(!p.length)return null;const now=Date.now();let t=0;const w=p.map(v=>{const a=(now-new Date(v.published))/864e5;const x=1/(1+Math.max(a,0)/30);t+=x;return x;});let r=Math.random()*t;for(let i=0;i<p.length;i++){r-=w[i];if(r<=0)return p[i];}return p[p.length-1];}
-let miniId=null;
-function loadMini(){const v=pick(miniId),m=document.getElementById('mini');if(!v){m.innerHTML='<p style="padding:1rem;color:#999">Videos coming soon.</p>';return;}miniId=v.id;m.innerHTML='<iframe style="width:100%;height:calc(100% - 1.6rem);border:0" src="https://www.youtube-nocookie.com/embed/'+v.id+'?playsinline=1" allow="autoplay; encrypted-media" allowfullscreen></iframe><p style="padding:.3rem .6rem;color:#ccc;font-size:.8rem">'+v.caption+'</p>';}
-document.getElementById('mini').onclick=function(){if(!miniId)return;const b=document.getElementById('big');b.innerHTML='<iframe style="width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube-nocookie.com/embed/'+miniId+'?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';loadMini();window.scrollTo(0,0);};
-openArticle('the-rootkit');loadMini();
-</script></body></html>
+        <div class="workshop-grid">
+          <article class="invention reveal" style="--i:0">
+            <div class="invention-head">
+              <h3>Night Shift / Morning Star Crew</h3>
+              <span class="inv-mark">01</span>
+            </div>
+            <p>An overnight AI crew that evolves a codebase while you sleep: it proposes changes, tournaments them against each other, verifies the winner, and merges only what passes. Failures are logged, not hidden.</p>
+            <div class="code">
+              <div class="code-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <pre><code>// budget invariant, checked before every dispatch
+spent + reserved + cost &lt;= budget</code></pre>
+            </div>
+          </article>
+
+          <article class="invention reveal" style="--i:1">
+            <div class="invention-head">
+              <h3>Lean Proof Audit</h3>
+              <span class="inv-mark">02</span>
+            </div>
+            <p>Machine-checked auditing of mathematical proofs and software claims. Ten theorems proven, the eleventh refused until the checker says green. That refusal is the product.</p>
+            <div class="code">
+              <div class="code-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <pre><code>theorem budget_never_exceeded :
+  spent + reserved &lt;= B := by
+  -- proof omitted; verified in Lean 4</code></pre>
+            </div>
+          </article>
+
+          <article class="invention reveal" style="--i:2">
+            <div class="invention-head">
+              <h3>Booking Systems</h3>
+              <span class="inv-mark">03</span>
+            </div>
+            <p>A booking website with schedule logic that never double-books, compliance forms, and a document signer, running on the client's own server. Proof of concept: zero-sand.com.</p>
+            <div class="code">
+              <div class="code-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <pre><code>// one rule owns the calendar
+if (overlaps(existing, requested)) reject();</code></pre>
+            </div>
+          </article>
+
+          <article class="invention reveal" style="--i:3">
+            <div class="invention-head">
+              <h3>Trading Engine</h3>
+              <span class="inv-mark">04</span>
+            </div>
+            <p>A deterministic C++ quant engine: volume-clock bars, volatility targeting, and a circuit breaker that halts on drawdown. Paper-validated before any live money, by design.</p>
+            <div class="code">
+              <div class="code-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <pre><code>// deterministic state machine, no surprises
+state = transition(state, event);</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="reveal">
+            <p class="kicker">Direct line</p>
+            <h2 class="contact-title">Tell me what <em>keeps breaking.</em></h2>
+            <p class="contact-lede">
+              One conversation with the engineer who will write the code. No sales deck, no account manager,
+              no "let me loop in the team" — there is no team.
+            </p>
+            <a class="contact-phone" href="tel:+19803751702">
+              <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+              (980) 375-1702
+            </a>
+            <p class="contact-note">Call · Myrtle Beach, SC · Working anywhere</p>
+
+            <div class="channel-row">
+              <a class="channel channel--yt" href="https://www.youtube.com/@OmegaSolutionsEliteSC" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#i-youtube"></use></svg> YouTube
+              </a>
+              <a class="channel channel--fb" href="https://www.facebook.com/61598081336350" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#i-facebook"></use></svg> Facebook
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-panel reveal" style="--i:1">
+            <div class="contact-card-head">
+              <img src="assets/logo-320.webp" alt="" width="52" height="52" loading="lazy" decoding="async">
+              <div>
+                <p class="contact-card-name">Jacob See</p>
+                <p class="contact-card-role">Omega Solutions Elite</p>
+                <p class="contact-card-sub">Custom software · Myrtle Beach, SC</p>
+              </div>
+            </div>
+            <div class="meander" aria-hidden="true"></div>
+            <div class="contact-row">
+              <span class="row-icon"><svg aria-hidden="true"><use href="#i-phone"></use></svg></span>
+              <div class="row-body">
+                <span class="row-label">Direct line</span>
+                <a href="tel:+19803751702">(980) 375-1702</a>
+              </div>
+              <button class="copy-btn" type="button" data-copy="+19803751702" data-copy-label="Phone number" aria-label="Copy phone number">
+                <svg aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+
+            <div class="contact-row">
+              <span class="row-icon"><svg aria-hidden="true"><use href="#i-mail"></use></svg></span>
+              <div class="row-body">
+                <span class="row-label">Email</span>
+                <a href="mailto:jake.s.dev1991@gmail.com">jake.s.dev1991@gmail.com</a>
+              </div>
+              <button class="copy-btn" type="button" data-copy="jake.s.dev1991@gmail.com" data-copy-label="Email" aria-label="Copy email address">
+                <svg aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+
+            <div class="contact-row">
+              <span class="row-icon"><svg aria-hidden="true"><use href="#i-mail"></use></svg></span>
+              <div class="row-body">
+                <span class="row-label">Alternate email</span>
+                <a href="mailto:jake.s.dev1991@outlook.com">jake.s.dev1991@outlook.com</a>
+              </div>
+              <button class="copy-btn" type="button" data-copy="jake.s.dev1991@outlook.com" data-copy-label="Email" aria-label="Copy alternate email address">
+                <svg aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+
+            <div class="contact-row">
+              <span class="row-icon"><svg aria-hidden="true"><use href="#i-pin"></use></svg></span>
+              <div class="row-body">
+                <span class="row-label">Based in</span>
+                <span class="row-value">Myrtle Beach, South Carolina</span>
+              </div>
+            </div>
+
+            <div class="meander" aria-hidden="true"></div>
+            <p style="margin-top:0.6rem;color:var(--faint);font-size:var(--step--2);line-height:1.6">
+              Best first message: what the system does today, what breaks, and what it costs you. A sentence each is enough.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="meander meander--footer" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Omega Solutions Elite — back to top">
+            <img class="brand-mark" src="assets/logo-320.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <span class="brand-text">
+              <span class="brand-name">Omega Solutions Elite</span>
+              <span class="brand-sub">Myrtle Beach, SC</span>
+            </span>
+          </a>
+          <p>Custom software, booking systems, and static hubs with proofs attached. Built to be owned by the business that runs it.</p>
+          <div class="channel-row" style="margin-top:0">
+            <a class="channel channel--yt" href="https://www.youtube.com/@OmegaSolutionsEliteSC" target="_blank" rel="noopener noreferrer" aria-label="Omega Solutions Elite on YouTube">
+              <svg aria-hidden="true"><use href="#i-youtube"></use></svg>
+            </a>
+            <a class="channel channel--fb" href="https://www.facebook.com/61598081336350" target="_blank" rel="noopener noreferrer" aria-label="Omega Solutions Elite on Facebook">
+              <svg aria-hidden="true"><use href="#i-facebook"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#writing">Writing</a></li>
+            <li><a href="#watch">Watch</a></li>
+            <li><a href="#proof">Zero-Sand proof</a></li>
+            <li><a href="#build">Custom software</a></li>
+            <li><a href="#workshop">Workshop</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Direct</h4>
+          <ul>
+            <li><a href="tel:+19803751702">(980) 375-1702</a></li>
+            <li><a href="mailto:jake.s.dev1991@gmail.com">jake.s.dev1991@gmail.com</a></li>
+            <li><a href="mailto:jake.s.dev1991@outlook.com">jake.s.dev1991@outlook.com</a></li>
+            <li><a href="#contact">Start a project</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="sig">Written by <b>Occam Morning</b> · Software by <b>Omega Solutions Elite</b></p>
+        <p class="mono">© <span data-year>2026</span> · All rights reserved · Static, no trackers</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="call-fab" href="tel:+19803751702" aria-label="Call Omega Solutions Elite at (980) 375-1702">
+    <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+  </a>
+
+  <aside class="mini" id="mini" data-visible="false" hidden aria-label="Next video">
+    <button class="mini-open" type="button" aria-label="Watch this video in the big viewer">
+      <span class="mini-thumb">
+        <span class="mini-play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span>
+      </span>
+      <span class="mini-caption">Loading…</span>
+    </button>
+    <span class="mini-meta">
+      <span>Next up · YouTube</span>
+      <span class="mini-actions">
+        <button class="mini-btn mini-next" type="button" aria-label="Shuffle the next video">
+          <svg aria-hidden="true"><use href="#i-shuffle"></use></svg>
+        </button>
+        <button class="mini-btn mini-close" type="button" aria-label="Dismiss the mini player">
+          <svg aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </span>
+    </span>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/site.js"></script>
+</body>
+</html>

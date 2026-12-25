@@ -1,7 +1,12 @@
-# The C.A.R.E. Protocol: Infrastructure for a Fragmented World
-By Occam Morning
+---
+title: The C.A.R.E. Protocol
+subtitle: Infrastructure for a Fragmented World
+kicker: C.A.R.E. Protocol
+description: A shorter field brief on C.A.R.E.: community, understanding, and validation as public infrastructure — the invariants and the economy, stated honestly.
+author: Occam Morning
+---
 
-"Trauma is the illness of misunderstanding. Validation is the cure."
+> “Trauma is the illness of misunderstanding. Validation is the cure.”
 
 ## The virus of thought
 
