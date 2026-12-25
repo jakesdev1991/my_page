@@ -1480,11 +1480,11 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
 }
 .demo-cols {
   display: grid;
-  grid-template-columns: repeat(5, minmax(2.75rem, 1fr));
+  grid-template-columns: 2.1rem repeat(5, minmax(2.6rem, 1fr));
   gap: 6px;
   padding: 0.8rem;
 }
-.demo-col { display: grid; gap: 6px; align-content: start; grid-template-rows: auto repeat(4, 1.5rem); }
+.demo-col { display: grid; gap: 6px; align-content: start; grid-template-rows: auto repeat(4, 1.75rem); }
 .demo-day {
   margin-bottom: 2px;
   color: var(--faint);
@@ -1497,7 +1497,7 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
 .slot {
   display: block;
   height: 100%;
-  min-height: 1.5rem;
+  min-height: 1.75rem;
   border: 1px solid var(--line-2);
   border-radius: 5px;
   background: color-mix(in oklab, var(--ink) 6%, transparent);
@@ -1515,6 +1515,34 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
   border-color: color-mix(in oklab, var(--ember) 55%, transparent);
   background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--ember) 34%, transparent) 0 5px, transparent 5px 10px);
   animation: reject 2.8s var(--ease-soft) infinite;
+}
+.slot.is-booked.is-conflict {
+  border: 1px dashed var(--gold);
+  background:
+    repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.38) 0 5px, transparent 5px 10px),
+    linear-gradient(160deg, color-mix(in oklab, var(--ember) 62%, #000), color-mix(in oklab, var(--blood) 68%, #000));
+}
+.slot i {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.demo-time {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-align: right;
 }
 @keyframes reject {
   0%, 62%, 100% { opacity: 1; }
@@ -1838,7 +1866,7 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
   right: clamp(0.7rem, 2vw, 1.4rem);
   bottom: calc(clamp(0.7rem, 2vw, 1.4rem) + env(safe-area-inset-bottom, 0px));
   z-index: 90;
-  width: min(320px, calc(100vw - 1.4rem));
+  width: min(248px, calc(100vw - 1.4rem));
   border: 1px solid var(--line-2);
   border-radius: var(--radius-m);
   background: var(--glass);
@@ -1894,9 +1922,9 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
 .mini:hover .mini-play { transform: translate(-50%, -50%) scale(1.08); }
 .mini-caption {
   display: block;
-  padding: 0.65rem 0.85rem 0.3rem;
+  padding: 0.55rem 0.7rem 0.25rem;
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -1905,7 +1933,7 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  padding: 0 0.85rem 0.7rem;
+  padding: 0 0.7rem 0.6rem;
   color: var(--faint);
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -2426,7 +2454,7 @@ a.card:hover .route-foot svg { transform: translate(3px, -3px); color: var(--emb
 
 @media (max-width: 560px) {
   .hero-foot { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
-  .mini { width: min(250px, calc(100vw - 1.4rem)); }
+  .mini { width: min(208px, calc(100vw - 1.4rem)); }
   .article-hero { padding-top: 2.4rem; }
   .stats { grid-template-columns: 1fr 1fr; }
   .eyebrow { letter-spacing: 0.09em; line-height: 1.55; }

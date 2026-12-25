@@ -403,9 +403,9 @@ const byId = (id) => VIDEOS.find((v) => v.id === id) || null;
     setFacade(video);
   };
 
-  /* mini player — only appears after the visitor interacts with a video,
-     and it steps aside while the proof calendar or contact card is on screen
-     so it never covers the demo it is meant to support. */
+  /* mini player — appears automatically shortly after load (unless dismissed
+     earlier in this session), and steps aside while the proof calendar or
+     contact card is on screen so it never covers the demo it supports. */
   const blockingNow = new Set();
 
   const hideMini = () => {
@@ -481,9 +481,10 @@ const byId = (id) => VIDEOS.find((v) => v.id === id) || null;
     });
   }
 
-  /* initial state: latest video parked on the facade. The mini player stays
-     hidden until the visitor actually plays or shuffles a video. */
+  /* initial state: latest video parked on the facade; the mini player
+     slides in shortly after load unless the visitor dismissed it. */
   showFacade(VIDEOS[0]);
+  window.setTimeout(() => setMini(pickVideo(VIDEOS[0].id)), 900);
 
   facade.addEventListener('click', () => playInline(current));
 
