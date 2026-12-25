@@ -309,6 +309,8 @@ const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
    Video router — big viewer + floating mini player
    Age-weighted pick: weight = 1 / (1 + ageDays / 30)
    Nothing autoplays on load; an iframe is only created after a click.
+   Main embed starts muted; it unmutes only while in view
+   (IntersectionObserver) and mutes again when scrolled out of view.
    -------------------------------------------------------------------------- */
 const VIDEOS = [
   {
@@ -383,21 +385,51 @@ const byId = (id) => VIDEOS.find((v) => v.id === id) || null;
     });
   };
 
+  /* Main embed volume follows visibility: muted by default, unmuted only
+     while the stage is in view, muted again when it leaves view. Uses the
+     YouTube IFrame API postMessage commands (enablejsapi=1); no autoplay
+     is introduced; playback still starts from a click. */
+  let mainFrame = null;
+  let stageInView = false;
+  const ytCommand = (func) => {
+    if (!mainFrame || !mainFrame.contentWindow) return;
+    mainFrame.contentWindow.postMessage(
+      JSON.stringify({ event: 'command', func, args: [] }),
+      'https://www.youtube-nocookie.com'
+    );
+  };
+  const applyStageVolume = () => ytCommand(stageInView ? 'unMute' : 'mute');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        stageInView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+        applyStageVolume();
+      });
+    }, { threshold: [0, 0.5, 1] }).observe(stage);
+  }
+
   const playInline = (video) => {
     setFacade(video);
     const frame = document.createElement('iframe');
-    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&enablejsapi=1&playsinline=1&rel=0&modestbranding=1`;
     frame.title = video.title;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.loading = 'eager';
+    frame.addEventListener('load', () => {
+      /* Starts muted (mute=1); unmute now only if already in view. */
+      applyStageVolume();
+      window.setTimeout(applyStageVolume, 600);
+    });
     stage.querySelectorAll('iframe').forEach((f) => f.remove());
+    mainFrame = frame;
     stage.appendChild(frame);
     facade.hidden = true;
     maybeShowMini();
   };
 
   const showFacade = (video) => {
+    mainFrame = null;
     stage.querySelectorAll('iframe').forEach((f) => f.remove());
     facade.hidden = false;
     setFacade(video);
