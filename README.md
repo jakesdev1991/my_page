@@ -80,7 +80,6 @@ sitemap.xml              generated
 robots.txt               sitemap pointer
 _headers                 Cloudflare Pages MIME + security + cache rules
 build.mjs                zero-dependency article builder
-stitch-code.html         original Stitch export, kept as design reference
 ```
 
 Chrome and the footer are duplicated between `index.html` and `build.mjs`;
@@ -182,8 +181,7 @@ until a visitor clicks play.
 
 Zip this repo’s contents with `index.html` at the zip root and direct-upload to
 the Cloudflare Pages project `omega-solutions-elite` on the production branch.
-Exclude `.git` and `stitch-code.html` (the old Stitch export is a design
-reference only — it relies on a CDN and is marked `noindex`).
+Exclude `.git`.
 
 After deploying, check:
 
