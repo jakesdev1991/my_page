@@ -311,7 +311,7 @@
               <span class="route-icon"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span>
             </div>
             <div>
-              <p class="route-copy">Scheduling with one rule and a machine-checked invariant. It cannot double-book.</p>
+              <p class="route-copy">Scheduling with one rule: every booking passes the same atomic conflict check.</p>
               <div class="route-foot" style="margin-top:1.2rem">
                 <span>Proof of concept</span>
                 <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
@@ -501,9 +501,9 @@
               <ol class="series-list">
                 <li><span class="ep">EP. 01</span> One APU, three brains — architecture across shared silicon.</li>
                 <li><span class="ep">EP. 02</span> The audit defects — silent failures, caught before production.</li>
-                <li><span class="ep">EP. 03</span> The 4.4 tokens-per-second reckoning — measured, not benchmarked.</li>
+                <li><span class="ep">EP. 03</span> The tokens-per-second reckoning.</li>
               </ol>
-              <p style="margin-top:0.8rem;color:var(--faint);font-size:var(--step--2);font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase">Working titles · released as they are proven</p>
+              <p style="margin-top:0.8rem;color:var(--faint);font-size:var(--step--2);font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase">Working titles · released as they are ready</p>
             </div>
 
             <div class="panel">
@@ -512,7 +512,6 @@
                 <summary>How a booking system stops double-booking <span class="qa-plus" aria-hidden="true"></span></summary>
                 <div class="qa-body">
                   <p>One rule owns the calendar: a reservation is only valid if it does not overlap an existing one. The check and the write happen inside the same atomic step, so two requests arriving in the same millisecond queue behind each other instead of both winning.</p>
-                  <p>Then the invariant is proven, not assumed — the boundary cases are checked exhaustively, and the audit refuses to go green on a claim it cannot stand behind.</p>
                 </div>
               </details>
               <details class="qa">
@@ -534,7 +533,7 @@
           <div class="stack">
             <p class="kicker">Zero-Sand Proof</p>
             <h2 class="section-title">A calendar with one rule.</h2>
-            <p class="section-sub">Double-booking is not a design problem. It is a state problem. Zero-Sand gives every reservation one atomic path through the same invariant — then proves the invariant holds.</p>
+            <p class="section-sub">Double-booking is not a design problem. It is a state problem. Zero-Sand gives every reservation one atomic path through the same invariant.</p>
           </div>
           <a class="btn btn--ghost" href="https://zero-sand.com" target="_blank" rel="noopener noreferrer">
             <span>See the proof of concept</span>
@@ -555,8 +554,8 @@
               <div class="feature">
                 <span class="feature-icon"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span>
                 <div>
-                  <h3>Proven, not assumed</h3>
-                  <p>Boundary cases are machine-checked. Ten theorems have gone green; the eleventh waits until the checker agrees. Refusal is a feature.</p>
+                  <h3>One atomic step</h3>
+                  <p>The conflict check and the booking happen together, so two requests cannot both take the same slot.</p>
                 </div>
               </div>
               <div class="feature">
@@ -636,15 +635,7 @@
             <div class="stats" style="margin-top:1.4rem">
               <div class="stat">
                 <div class="stat-value">0</div>
-                <div class="stat-label">Double-booked slots in the proof model</div>
-              </div>
-              <div class="stat">
-                <div class="stat-value">10<span class="unit">proven</span></div>
-                <div class="stat-label">Machine-checked proofs, Lean 4</div>
-              </div>
-              <div class="stat">
-                <div class="stat-value">4.4<span class="unit">tok/s</span></div>
-                <div class="stat-label">Measured throughput, no inflation</div>
+                <div class="stat-label">Double-booked slots in the illustrative model</div>
               </div>
               <div class="stat">
                 <div class="stat-value">1<span class="unit">eng</span></div>
@@ -753,13 +744,7 @@ spent + reserved + cost &lt;= budget</code></pre>
               <h3>Lean Proof Audit</h3>
               <span class="inv-mark">02</span>
             </div>
-            <p>Machine-checked auditing of mathematical proofs and software claims. Ten theorems proven, the eleventh refused until the checker says green. That refusal is the product.</p>
-            <div class="code">
-              <div class="code-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-              <pre><code>theorem budget_never_exceeded :
-  spent + reserved &lt;= B := by
-  -- proof omitted; verified in Lean 4</code></pre>
-            </div>
+            <p>Auditing of Lean proofs and software claims. The report says what was checked, what passed, what failed and what was not checked.</p>
           </article>
 
           <article class="invention reveal" style="--i:2">
